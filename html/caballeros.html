@@ -1,0 +1,152 @@
+<!-- ================== caballeros.html ================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfumes Caballeros - Aromaz</title>
+  <link rel="stylesheet" href="../css/secciones.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Encabezado con flecha regreso -->
+  <header class="header">
+    <a href="../index.html" class="back-icon">
+      <i class="fas fa-arrow-left"></i>
+    </a>
+    <div class="search-box">
+      <input type="text" id="searchCaballeros" placeholder="Buscar producto">
+      <button onclick="buscarCaballeros()"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <!-- Filtros con scroll horizontal -->
+  <nav class="filtros">
+    <div class="filtros-scroll">
+      <span>Caballeros</span>
+      <a href="damas.html">Damas</a>
+      <a href="arabes.html">Perfumes Árabes</a>
+      <a href="nicho.html">Perfumería Nicho</a>
+      <a href="decants.html">Decants y Sets</a>
+      <a href="mayoreo.html">Mayoreo</a>
+    </div>
+  </nav>
+
+  <!-- Productos (se llena dinámicamente) -->
+  <section class="productos" id="lista-caballeros"></section>
+
+  <!-- Script: render desde productos.json + búsqueda -->
+  <script>
+  // --- Deducción ligera de marca (sin tocar tu JSON) ---
+  function guessBrand(nombre = "") {
+    const n = nombre.toLowerCase();
+    const starts = (s) => n.startsWith(s.toLowerCase());
+    const has = (s) => n.includes(s.toLowerCase());
+
+    if (starts("a&f") || has("abercrombie")) return "A&F";
+    if (starts("animale")) return "Animale";
+    if (starts("asad")) return "Lattafa";
+    if (has("rasasi")) return "Rasasi";
+    if (starts("bad boy")) return "Carolina Herrera";
+    if (starts("burberry")) return "Burberry";
+    if (starts("ck ") || starts("ck") || has("calvin klein")) return "Calvin Klein";
+    if (starts("coach")) return "Coach";
+    if (starts("creed")) return "Creed";
+    if (starts("dolce & gabbana") || starts("dolce & gabbana")) return "Dolce & Gabbana";
+    if (starts("dior")) return "Dior";
+    if (starts("versace")) return "Versace";
+    if (starts("montblanc") || has("mont blanc")) return "Montblanc";
+    if (starts("hugo boss") || has("boss ")) return "Hugo Boss";
+    if (starts("kenzo")) return "Kenzo";
+    if (starts("lacoste")) return "Lacoste";
+    if (starts("nautica")) return "Nautica";
+    if (starts("perry ellis")) return "Perry Ellis";
+    if (starts("nitro")) return "Ferrioni / Paris (Nitro)";
+    if (starts("pour homme")) return "Genérico";
+    if (starts("jean paul gaultier") || has("ultramale")) return "Jean Paul Gaultier";
+    if (starts("valentino")) return "Valentino";
+    if (starts("azzaro")) return "Azzaro";
+    if (starts("moschino")) return "Moschino";
+    return ""; // vacío si no se puede deducir
+  }
+
+  // Carga y render de productos desde JSON
+  async function cargarProductosCaballeros() {
+    try {
+      const res = await fetch("../js/productos.json");
+      const data = await res.json();
+      const contenedor = document.getElementById("lista-caballeros");
+      contenedor.innerHTML = "";
+
+      // Filtrar categoría caballeros
+      const items = data.filter(p => (p.categoria || "").toLowerCase() === "caballeros");
+
+      // Crear cards SIN el botón azul de agregar
+      items.forEach(p => {
+        const precio = Number(p.precio) || 0;
+        const precioOriginal = Number(p.precioOriginal) || 0;
+        const tieneDescuento = precioOriginal > 0 && precio > 0 && precio < precioOriginal;
+        const porcentaje = tieneDescuento
+          ? Math.round((1 - (precio / precioOriginal)) * 100)
+          : 0;
+
+        const brand = p.marca || guessBrand(p.nombre);
+
+        const card = document.createElement("div");
+        card.className = "producto";
+        card.innerHTML = `
+          <span class="tag">Caballeros</span>
+          <img src="../img/caballero/${p.img}" alt="${p.nombre}">
+          ${brand ? `<span class="marca"><b>${brand}</b></span>` : `<span class="marca">&nbsp;</span>`}
+          <h3 class="nombre" title="${p.nombre}">${p.nombre}</h3>
+          <p class="precio">
+            $${precio.toLocaleString('es-MX')}
+            ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
+          </p>
+          ${precioOriginal > 0 ? `<p class="precio-original">$${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+        `;
+        contenedor.appendChild(card);
+      });
+    } catch (e) {
+      console.error("Error cargando productos:", e);
+    }
+  }
+
+  // Búsqueda (se mantiene tu lógica)
+  function buscarCaballeros() {
+    let input = document.getElementById("searchCaballeros").value.toLowerCase();
+    let productos = document.querySelectorAll("#lista-caballeros .producto");
+
+    productos.forEach(prod => {
+      let texto = prod.innerText.toLowerCase();
+      if (texto.includes(input) || distanciaLevenshtein(texto, input) <= 3) {
+        prod.style.display = "block";
+      } else {
+        prod.style.display = "none";
+      }
+    });
+  }
+
+  function distanciaLevenshtein(a, b) {
+    const matrix = Array(a.length + 1).fill(null).map(() => Array(b.length + 1).fill(null));
+    for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+    for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j] + 1,
+          matrix[i][j - 1] + 1,
+          matrix[i - 1][j - 1] + costo
+        );
+      }
+    }
+    return matrix[a.length][b.length];
+  }
+
+  // Ejecutar carga al abrir la página
+  cargarProductosCaballeros();
+  </script>
+</body>
+</html>

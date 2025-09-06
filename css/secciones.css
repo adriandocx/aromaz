@@ -1,0 +1,181 @@
+/* ================== secciones.css ================== */
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Encabezado con flecha y buscador */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+}
+
+.back-icon {
+  font-size: 20px;
+  color: #333;
+  text-decoration: none;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-box input {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-box button {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Barra de navegación con scroll */
+.filtros {
+  background: #fafafa;
+  border-bottom: 1px solid #ddd;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.filtros-scroll {
+  display: inline-flex;
+  gap: 15px;
+  padding: 10px;
+}
+
+.filtros-scroll a, 
+.filtros-scroll span {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.filtros-scroll a:hover {
+  color: #0077cc;
+}
+
+/* Sección productos */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+  gap: 15px;
+  padding: 15px;
+}
+
+.producto {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+  font-size: 14px; /* Letra más pequeña */
+}
+
+.producto:hover {
+  transform: translateY(-5px);
+}
+
+.producto img {
+  width: 100%;
+  max-width: 160px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* Etiqueta superior */
+.tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #0077cc;
+  color: #fff;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+/* Marca pequeña en negritas debajo de la imagen */
+.producto .marca{
+  display:block;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .9;
+  margin: 6px 0 0;
+}
+
+/* Nombre del perfume con altura fija para alinear precios */
+h3.nombre {
+  margin: 6px 0 4px;
+  font-size: 14px;
+  color: #333;
+
+  /* Clampeo a dos líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  /* Altura mínima común para TODAS las cards */
+  min-height: 36px; /* ~2 líneas con line-height ~18px */
+  line-height: 18px;
+}
+
+.precio {
+  font-size: 16px;
+  font-weight: bold;
+  color: #222;
+  margin-top: 4px;
+}
+
+.descuento {
+  color: red;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.precio-original {
+  text-decoration: line-through;
+  color: #777;
+  font-size: 12px;
+}
+
+/* Botón flotante (si llegas a usarlo) */
+.add {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #0077cc;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add:hover {
+  background: #005fa3;
+}

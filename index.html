@@ -1,0 +1,133 @@
+<!-- ================== index.html ================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aromaz</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- Pantalla de bienvenida -->
+  <section class="hero">
+    <img src="img/logos/LOGO_aromaz.png" alt="Logo Aromaz" class="logo">
+    <h1>Aromaz</h1>
+    <p>¿A qué quieres oler hoy?</p>
+  </section>
+
+  <!-- ===== Buscador global (reciclable) ===== -->
+  <section class="site-search">
+    <div class="search-bar">
+      <input type="text" id="searchIndex" placeholder="Buscar perfume...">
+      <button type="button" aria-label="Buscar">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Más Vendidos con scroll -->
+  <section class="destacados">
+    <h2>Más Vendidos</h2>
+    <div class="vendidos-wrapper">
+      <button class="arrow left" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+      <div class="scroll-vendidos">
+        <div class="card"><img src="img/caballero/bad_boy_cobalt.jpg" alt="Bad Boy Cobalt"><h3>Bad Boy Cobalt - CH</h3></div>
+        <div class="card"><img src="img/caballero/dylan_blue.png" alt="Dylan Blue"><h3>Dylan Blue - Versace</h3></div>
+        <div class="card"><img src="img/caballero/legend_spirit.png" alt="Legend Spirit"><h3>Legend Spirit - Montblanc</h3></div>
+        <div class="card"><img src="img/caballero/le_beau_edt.png" alt="Le Beau EDT"><h3>Le Beau EDT - JPG</h3></div>
+        <div class="card"><img src="img/caballero/coach.png" alt="Coach for Men"><h3>Coach for Men - EDT</h3></div>
+        <div class="card"><img src="img/caballero/hawas_ice.png" alt="Hawas Ice"><h3>Hawas Ice - Rasasi</h3></div>
+      </div>
+      <button class="arrow right" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- Categorías -->
+  <section class="categorias">
+    <h2>Categorías</h2>
+    <div class="grid-categorias">
+      <div class="categoria">
+        <img src="img/categorias/categoria_fiesta.png" alt="Perfumes Fiesta">
+        <h3>Para salir de fiesta</h3>
+        <a href="html/fiesta.html" class="btn-explorar">Explorar</a>
+      </div>
+      <div class="categoria">
+        <img src="img/categorias/categoria_arabe.png" alt="Perfumes Árabes">
+        <h3>Perfumes Árabes</h3>
+        <a href="html/arabes.html" class="btn-explorar">Explorar</a>
+      </div>
+      <div class="categoria">
+        <img src="img/categorias/categoria_hombre.png" alt="Perfumes Caballeros">
+        <h3>Caballeros</h3>
+        <a href="html/caballeros.html" class="btn-explorar">Explorar</a>
+      </div>
+      <div class="categoria">
+        <img src="img/categorias/categoria_mujer.png" alt="Perfumes Damas">
+        <h3>Damas</h3>
+        <a href="html/damas.html" class="btn-explorar">Explorar</a>
+      </div>
+      <div class="categoria">
+        <img src="img/categorias/categoria_nicho.png" alt="Perfumería Nicho">
+        <h3>De Nicho</h3>
+        <a href="html/nicho.html" class="btn-explorar">Explorar</a>
+      </div>
+      <div class="categoria">
+        <img src="img/categorias/categoria_decants.png" alt="Decants y Sets">
+        <h3>Decants y Sets</h3>
+        <a href="html/decants.html" class="btn-explorar">Explorar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview Caballeros (2 x 4) -->
+  <section class="preview">
+    <div class="preview-header">
+      <span class="tag">Caballeros</span>
+      <button class="btn-mas" onclick="window.location.href='html/caballeros.html'">Más</button>
+    </div>
+
+    <div class="grid-preview caballeros-preview" id="caballeros-lista">
+      <div class="card"><img src="img/caballero/coach.png" alt="Bleu de Chanel"><h3>Bleu de Chanel</h3></div>
+      <div class="card"><img src="img/caballero/profondo.jpg" alt="Acqua di Gio Profondo"><h3>Acqua di Gio Profondo</h3></div>
+      <div class="card"><img src="img/caballero/explorer.jpg" alt="Explorer"><h3>Explorer Montblanc</h3></div>
+      <div class="card"><img src="img/caballero/af_authentic.jpg" alt="A&F Authentic"><h3>A&F Authentic</h3></div>
+      <div class="card"><img src="img/caballero/eros_edt.jpg" alt="Eros EDT"><h3>Versace Eros EDT</h3></div>
+      <div class="card"><img src="img/caballero/infinite_edp.jpg" alt="Boss Bottled Infinite"><h3>Boss Bottled Infinite</h3></div>
+      <div class="card"><img src="img/caballero/kenzo_hommeedp.png" alt="Kenzo Homme EDP"><h3>Kenzo Homme EDP</h3></div>
+      <div class="card"><img src="img/caballero/bad_boy_cobalt.jpg" alt="Ultra Male JPG"><h3>Ultra Male JPG</h3></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Aromaz. Todos los derechos reservados.</p>
+    <p><a href="mailto:aromaz.zj@gmail.com">aromaz.zj@gmail.com</a></p>
+    <div class="payments">
+      <img src="img/logos/oxxo.png" alt="OXXO">
+      <img src="img/logos/paypal.png" alt="PayPal">
+      <img src="img/logos/visa.png" alt="Visa">
+      <img src="img/logos/mastercard.png" alt="Mastercard">
+      <img src="img/logos/cash.png" alt="Efectivo">
+    </div>
+    <div class="social-icons">
+      <a href="https://wa.me/5211234567890" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://instagram.com/tuusuario" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <!-- Script scroll de vendidos -->
+  <script>
+    const scrollVendidos = document.querySelector('.scroll-vendidos');
+    document.querySelector('.arrow.left').addEventListener('click', () => {
+      scrollVendidos.scrollBy({ left: -200, behavior: 'smooth' });
+    });
+    document.querySelector('.arrow.right').addEventListener('click', () => {
+      scrollVendidos.scrollBy({ left: 200, behavior: 'smooth' });
+    });
+  </script>
+
+  <!-- JS global (buscador Levenshtein reutilizable + back inteligente) -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfumería Nicho - Aromaz</title>
+  <link rel="stylesheet" href="../css/secciones.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+<a href="../index.html" onclick="event.preventDefault(); if(document.referrer){window.history.back();} else {window.location.href='../index.html';}">
+  <img src="../img/logo.png" alt="Aromaz" class="logo">
+</a>
+    <div class="search-box">
+      <input type="text" id="searchNicho" placeholder="Buscar producto">
+      <button onclick="buscarNicho()"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <nav class="filtros">
+    <a href="caballeros.html">Caballeros</a> | 
+    <a href="damas.html">Damas</a> | 
+    <a href="arabes.html">Perfumes Árabes</a> | 
+    <span>Perfumería Nicho</span> | 
+    <a href="decants.html">Decants y Sets</a> | 
+    <a href="mayoreo.html">Mayoreo</a>
+  </nav>
+
+  <section class="productos" id="lista-nicho">
+    <div class="producto">
+      <span class="tag">Nicho</span>
+      <img src="../img/n1.jpg" alt="Aventus">
+      <h3>Aventus – Creed – 100ml EDP</h3>
+      <p class="precio">MXN $8,990 <span class="descuento">-10%</span></p>
+      <p class="precio-original">MXN $9,900</p>
+      <button class="add"><i class="fas fa-plus"></i></button>
+    </div>
+    <div class="producto">
+      <span class="tag">Nicho</span>
+      <img src="../img/n2.jpg" alt="Baccarat Rouge 540">
+      <h3>Baccarat Rouge 540 – MFK – 70ml EDP</h3>
+      <p class="precio">MXN $7,500 <span class="descuento">-12%</span></p>
+      <p class="precio-original">MXN $8,500</p>
+      <button class="add"><i class="fas fa-plus"></i></button>
+    </div>
+  </section>
+
+  <script>
+  function buscarNicho() {
+    let input = document.getElementById("searchNicho").value.toLowerCase();
+    let productos = document.querySelectorAll("#lista-nicho .producto");
+    productos.forEach(prod => {
+      let texto = prod.innerText.toLowerCase();
+      prod.style.display = texto.includes(input) ? "block" : "none";
+    });
+  }
+  </script>
+</body>
+</html>

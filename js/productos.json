@@ -1,0 +1,111 @@
+[
+  { "id": 1,  "categoria": "caballeros", "nombre": "A&F Authentic 100ml EDT", "img": "af_authentic.jpg", "precio": 935,  "precioOriginal": 0 },
+  { "id": 2,  "categoria": "caballeros", "nombre": "A&F First Instinct Blue 100ml EDT", "img": "af_instinct_blue.jpg", "precio": 940,  "precioOriginal": 0 },
+  { "id": 3,  "categoria": "caballeros", "nombre": "Animale 100ml EDT", "img": "animale.jpg", "precio": 855,  "precioOriginal": 0 },
+  { "id": 4,  "categoria": "caballeros", "nombre": "Asad EDP 100ml", "img": "asad_edp.jpg", "precio": 945,  "precioOriginal": 0 },
+  { "id": 5,  "categoria": "caballeros", "nombre": "Asad Zanzibar 100ml EDP", "img": "asad_zanzibar.jpg", "precio": 895,  "precioOriginal": 0 },
+  { "id": 6,  "categoria": "caballeros", "nombre": "Bad Boy Cobalt 100ml EDT", "img": "bad_boy_cobalt.jpg", "precio": 1925, "precioOriginal": 0 },
+
+  { "id": 7,  "categoria": "caballeros", "nombre": "Lacoste Blanc EDP", "img": "blanc_edp.jpg", "precio": 1495, "precioOriginal": 0 },
+  { "id": 8,  "categoria": "caballeros", "nombre": "Lacoste Blanc EDT", "img": "blanc_edt.jpg", "precio": 1395, "precioOriginal": 0 },
+
+  { "id": 9,  "categoria": "caballeros", "nombre": "Burberry Touch 100ml EDT", "img": "burberry_touch.jpg", "precio": 995,  "precioOriginal": 0 },
+
+  { "id": 10, "categoria": "caballeros", "nombre": "CK Everyone 100ml EDT", "img": "ck_everyone.jpg", "precio": 1000, "precioOriginal": 0 },
+
+  { "id": 11, "categoria": "caballeros", "nombre": "CK One 100ml EDT", "img": "ck_one.jpg", "precio": 835,  "precioOriginal": 0 },
+  { "id": 12, "categoria": "caballeros", "nombre": "CK One Shock 200ml EDT", "img": "ck_shock.jpg", "precio": 940,  "precioOriginal": 0 },
+
+  { "id": 13, "categoria": "caballeros", "nombre": "Coach for Men 100ml EDT (negro)", "img": "coach.png", "precio": 1210, "precioOriginal": 0 },
+
+  { "id": 14, "categoria": "caballeros", "nombre": "Creed Neroli Sauvage 100ml", "img": "creed_neroli.jpg", "precio": 5170, "precioOriginal": 0 },
+  { "id": 15, "categoria": "caballeros", "nombre": "Dolce & Gabbana K EDP", "img": "dg_k_edp.jpg", "precio": 1520, "precioOriginal": 0 },
+  { "id": 16, "categoria": "caballeros", "nombre": "Dolce & Gabbana K EDT", "img": "dg_k_edt.jpg", "precio": 1370, "precioOriginal": 0 },
+  { "id": 17, "categoria": "caballeros", "nombre": "Dior Homme 100ml EDT", "img": "dior_homme.jpg", "precio": 2215, "precioOriginal": 0 },
+  { "id": 18, "categoria": "caballeros", "nombre": "Versace Dylan Blue 100ml EDT", "img": "dylan_blue.png", "precio": 1390, "precioOriginal": 0 },
+
+  { "id": 19, "categoria": "caballeros", "nombre": "Acqua di Giò 100ml EDT", "img": "edt.jpg", "precio": 1815, "precioOriginal": 0 },
+
+  { "id": 20, "categoria": "caballeros", "nombre": "Versace Eros EDP", "img": "eros_edp.webp", "precio": 1595, "precioOriginal": 0 },
+  { "id": 21, "categoria": "caballeros", "nombre": "Versace Eros EDT", "img": "eros_edt.jpg", "precio": 1415, "precioOriginal": 0 },
+  { "id": 22, "categoria": "caballeros", "nombre": "Montblanc Explorer 100ml EDT", "img": "explorer.jpg", "precio": 1315, "precioOriginal": 0 },
+  { "id": 23, "categoria": "caballeros", "nombre": "Rasasi Hawas Ice", "img": "hawas_ice.png", "precio": 1045, "precioOriginal": 0 },
+  { "id": 24, "categoria": "caballeros", "nombre": "Hugo Boss Man", "img": "hugo_man.jpg", "precio": 1095, "precioOriginal": 0 },
+
+  { "id": 25, "categoria": "caballeros", "nombre": "Hugo Boss Infinite EDP", "img": "infinite_edp.jpg", "precio": 1245, "precioOriginal": 0 },
+  { "id": 26, "categoria": "caballeros", "nombre": "Dolce & Gabbana K Intense", "img": "intense.jpg", "precio": 1520, "precioOriginal": 0 },
+
+  { "id": 27, "categoria": "caballeros", "nombre": "Kenzo Homme EDP", "img": "kenzo_hommeedp.png", "precio": 1000, "precioOriginal": 0 },
+
+  { "id": 28, "categoria": "caballeros", "nombre": "Lacoste Essential EDT", "img": "lacoste_essential.jpg", "precio": 1045, "precioOriginal": 0 },
+  { "id": 29, "categoria": "caballeros", "nombre": "Lacoste Homme EDT", "img": "lacoste_homme_edt.jpg", "precio": 1055, "precioOriginal": 0 },
+  { "id": 30, "categoria": "caballeros", "nombre": "Le Beau EDT", "img": "le_beau_edt.png", "precio": 2010, "precioOriginal": 0 },
+  { "id": 31, "categoria": "caballeros", "nombre": "Le Beau Paradise", "img": "le_beau_paradise.png", "precio": 2245, "precioOriginal": 0 },
+  { "id": 32, "categoria": "caballeros", "nombre": "Montblanc Legend Spirit", "img": "legend_spirit.png", "precio": 1165, "precioOriginal": 0 },
+
+  { "id": 33, "categoria": "caballeros", "nombre": "Nautica Voyage N-83", "img": "n-83.jpg", "precio": 670,  "precioOriginal": 0 },
+
+  { "id": 34, "categoria": "caballeros", "nombre": "Nitro Red", "img": "nitro_red.png", "precio": 1015, "precioOriginal": 0 },
+  { "id": 35, "categoria": "caballeros", "nombre": "Perry Ellis Sky", "img": "perry_ellis_sky.jpg", "precio": 940,  "precioOriginal": 0 },
+  { "id": 36, "categoria": "caballeros", "nombre": "Pour Homme", "img": "pour_homme.jpg", "precio": 1310, "precioOriginal": 0 },
+  { "id": 37, "categoria": "caballeros", "nombre": "Acqua di Giò Profondo", "img": "profondo.jpg", "precio": 3010, "precioOriginal": 0 },
+  { "id": 38, "categoria": "caballeros", "nombre": "Rock On", "img": "rock_on.jpg", "precio": 990,  "precioOriginal": 0 },
+  { "id": 39, "categoria": "caballeros", "nombre": "Scandal EDT", "img": "scandal_edt.jpg", "precio": 1910, "precioOriginal": 0 },
+  { "id": 40, "categoria": "caballeros", "nombre": "Tommy Spark", "img": "tommy_spark.jpg", "precio": 1200, "precioOriginal": 0 },
+  { "id": 41, "categoria": "caballeros", "nombre": "Moschino Toy Boy EDP", "img": "toy_boy_edp.jpg", "precio": 1315, "precioOriginal": 0 },
+
+  { "id": 42, "categoria": "caballeros", "nombre": "Jean Paul Gaultier Ultramale", "img": "ultramale.jpg", "precio": 1940, "precioOriginal": 0 },
+
+  { "id": 43, "categoria": "caballeros", "nombre": "Valentino Born in Roma Coral", "img": "valentino_born_coral.jpg", "precio": 1000, "precioOriginal": 0 },
+
+  { "id": 44, "categoria": "caballeros", "nombre": "Voyage", "img": "voyage.jpg", "precio": 670,  "precioOriginal": 0 },
+
+  { "id": 45, "categoria": "caballeros", "nombre": "Azzaro The Most Wanted EDT", "img": "wanted_edt.jpg", "precio": 1000, "precioOriginal": 0 },
+
+  { "id": 46, "categoria": "damas", "marca": "Ariana Grande", "nombreArchivo": "ariana_cloud.webp", "img": "ariana_cloud.webp", "nombre": "Cloud EDP 100ml Dama", "precioBase": 1100, "precio": 1520 },
+  { "id": 47, "categoria": "damas", "marca": "Ariana Grande", "nombreArchivo": "Cloud_pink_edp.jpg", "img": "Cloud_pink_edp.jpg", "nombre": "Cloud Pink EDP 100ml", "precioBase": 1090, "precio": 1510 },
+  { "id": 48, "categoria": "damas", "marca": "Billie Eilish", "nombreArchivo": "billie_elish.jpg", "img": "billie_elish.jpg", "nombre": "Billie Eilish EDP 100ml", "precioBase": 840, "precio": 1260 },
+  { "id": 49, "categoria": "damas", "marca": "Billie Eilish", "nombreArchivo": "billie_edlish_no2.jpg", "img": "billie_edlish_no2.jpg", "nombre": "Billie Eilish No. 2 EDP 100ml", "precioBase": 830, "precio": 1250 },
+  { "id": 50, "categoria": "damas", "marca": "Coach", "nombreArchivo": "Coach_Dreams_Sunset_EDP.jpg", "img": "Coach_Dreams_Sunset_EDP.jpg", "nombre": "Coach Dreams Sunset 90ml", "precioBase": 695, "precio": 1115 },
+  { "id": 51, "categoria": "damas", "marca": "Coach", "nombreArchivo": "Coach_Floral_EDP.jpg", "img": "Coach_Floral_EDP.jpg", "nombre": "Coach Floral EDP 90ml", "precioBase": 810, "precio": 1230 },
+  { "id": 52, "categoria": "damas", "marca": "Coach", "nombreArchivo": "coach_wild_Rose_EDP.jpg", "img": "coach_wild_Rose_EDP.jpg", "nombre": "Coach Wild Rose EDP 90ml Dama", "precioBase": 810, "precio": 1230 },
+  { "id": 53, "categoria": "damas", "marca": "Dolce & Gabbana", "nombreArchivo": "dg_light_blue.jpg", "img": "dg_light_blue.jpg", "nombre": "Light Blue EDT 100ml Dama", "precioBase": 1125, "precio": 1545 },
+  { "id": 54, "categoria": "damas", "marca": "Dolce & Gabbana", "nombreArchivo": "Dolce&Gabbana_light_blue_intense.jpg", "img": "Dolce&Gabbana_light_blue_intense.jpg", "nombre": "Light Blue Intense 100ml", "precioBase": 1035, "precio": 1455 },
+  { "id": 55, "categoria": "damas", "marca": "Dolce & Gabbana", "nombreArchivo": "Dolce_Gabbana_devotion_edp.jpg", "img": "Dolce_Gabbana_devotion_edp.jpg", "nombre": "Devotion EDP 100ml Dama", "precioBase": 1475, "precio": 1895 },
+  { "id": 56, "categoria": "damas", "marca": "Jean Paul Gaultier", "nombreArchivo": "Jean_Paul_Gaultier_Divine_edp.jpg", "img": "Jean_Paul_Gaultier_Divine_edp.jpg", "nombre": "Divine EDP 100ml Dama", "precioBase": 1950, "precio": 2370 },
+  { "id": 57, "categoria": "damas", "marca": "Lancôme", "nombreArchivo": "La_vie_est_belle.jpg", "img": "La_vie_est_belle.jpg", "nombre": "La Vie Est Belle EDP 100ml Dama", "precioBase": 1825, "precio": 2245 },
+  { "id": 58, "categoria": "damas", "marca": "Moschino", "nombreArchivo": "Moschino_Toy_2_Pearl.jpg", "img": "Moschino_Toy_2_Pearl.jpg", "nombre": "Toy 2 Pearl EDP 100ml", "precioBase": 895, "precio": 1315 },
+  { "id": 59, "categoria": "damas", "marca": "Tommy Hilfiger", "nombreArchivo": "tommy_girl.jpg", "img": "tommy_girl.jpg", "nombre": "Tommy Girl Forever 100ml", "precioBase": 635, "precio": 1055 },
+  { "id": 60, "categoria": "damas", "marca": "Clinique", "nombreArchivo": "Happy_Clinique_edp.jpg", "img": "Happy_Clinique_edp.jpg", "nombre": "Happy EDP 100ml Dama", "precioBase": 530, "precio": 950 },
+  { "id": 61, "categoria": "damas", "marca": "Guess", "nombreArchivo": "Guess_1981_EDT.jpg", "img": "Guess_1981_EDT.jpg", "nombre": "Guess 1981 EDT 100ml Dama", "precioBase": 370, "precio": 790 },
+  { "id": 62, "categoria": "damas", "marca": "Halloween", "nombreArchivo": "halloween_edt.jpg", "img": "halloween_edt.jpg", "nombre": "Halloween EDT 100ml Dama", "precioBase": 540, "precio": 960 },
+  { "id": 63, "categoria": "damas", "marca": "Versace", "nombreArchivo": "Dylan_blue_edp_pour_femme.jpg", "img": "Dylan_blue_edp_pour_femme.jpg", "nombre": "Dylan Blue Pour Femme EDP 100ml Dama", "precioBase": 1150, "precio": 1570 },
+
+  { "id": 64, "categoria": "damas", "marca": "Ariana Grande", "nombreArchivo": "ariana_edp.jpg", "img": "ariana_edp.jpg", "nombre": "Ari EDP 100ml Dama", "precioBase": 735,  "precio": 1155 },
+  { "id": 65, "categoria": "damas", "marca": "Givenchy", "nombreArchivo": "AmarigeEDT.jpg", "img": "AmarigeEDT.jpg", "nombre": "Amarige EDT 100ml Dama", "precioBase": 1040, "precio": 1460 },
+  { "id": 66, "categoria": "damas", "marca": "Hugo Boss", "nombreArchivo": "boss_orange.jpg", "img": "boss_orange.jpg", "nombre": "Boss Orange EDT 75ml", "precioBase": 395, "precio": 815 },
+  { "id": 67, "categoria": "damas", "marca": "Burberry", "nombreArchivo": "BurberryHerLondonDreamEDP.jpg", "img": "BurberryHerLondonDreamEDP.jpg", "nombre": "Her London Dream EDP 100ml Dama", "precioBase": 1595, "precio": 2015 },
+  { "id": 68, "categoria": "damas", "marca": "Burberry", "nombreArchivo": "BurberryTouchEDP.jpg", "img": "BurberryTouchEDP.jpg", "nombre": "Burberry Touch EDP 100ml", "precioBase": 595, "precio": 1015 },
+  { "id": 69, "categoria": "damas", "marca": "Carolina Herrera", "nombreArchivo": "CH_EDT.jpg", "img": "CH_EDT.jpg", "nombre": "CH EDT 100ml Dama", "precioBase": 1625, "precio": 2045 },
+  { "id": 70, "categoria": "damas", "marca": "Calvin Klein", "nombreArchivo": "ck_one_shock_edt.jpg", "img": "ck_one_shock_edt.jpg", "nombre": "CK One Shock EDT 200ml Dama", "precioBase": 460, "precio": 880 },
+  { "id": 71, "categoria": "damas", "marca": "Dolce & Gabbana", "nombreArchivo": "Dolce&Gabbana_Queen_edp.jpg", "img": "Dolce&Gabbana_Queen_edp.jpg", "nombre": "The One Queen EDP 100ml", "precioBase": 1125, "precio": 1545 },
+  { "id": 72, "categoria": "damas", "marca": "Dolce & Gabbana", "nombreArchivo": "Dolce&GabbanaQIntenseEDP.jpg", "img": "Dolce&GabbanaQIntenseEDP.jpg", "nombre": "Q Intense EDP 100ml Dama", "precioBase": 1150, "precio": 1570 },
+  { "id": 73, "categoria": "damas", "marca": "Dolce & Gabbana", "nombreArchivo": "Dolce&GabbanaLightBlueSummerVibesEDT.jpg", "img": "Dolce&GabbanaLightBlueSummerVibesEDT.jpg", "nombre": "Light Blue Summer Vibes", "precioBase": 1125, "precio": 1545 },
+  { "id": 74, "categoria": "damas", "marca": "Marc Jacobs", "nombreArchivo": "Daisy_edt.jpg", "img": "Daisy_edt.jpg", "nombre": "Daisy EDT 100ml Dama", "precioBase": 1150, "precio": 1570 },
+  { "id": 75, "categoria": "damas", "marca": "Givenchy", "nombreArchivo": "Givenchy_ou_demon.jpg", "img": "Givenchy_ou_demon.jpg", "nombre": "Ange ou Démon EDP 100ml Dama", "precioBase": 1795, "precio": 2215 },
+  { "id": 76, "categoria": "damas", "marca": "Guess", "nombreArchivo": "Guess_seductive_edt.jpg", "img": "Guess_seductive_edt.jpg", "nombre": "Guess Seductive EDT 75ml Dama", "precioBase": 385, "precio": 805 },
+  { "id": 77, "categoria": "damas", "marca": "Guess", "nombreArchivo": "Guess_Seductive_Red.jpg", "img": "Guess_Seductive_Red.jpg", "nombre": "Guess Seductive Red EDT 75ml Dama", "precioBase": 370, "precio": 790 },
+  { "id": 78, "categoria": "damas", "marca": "Guess", "nombreArchivo": "Guess1981IndigoEDT.jpg", "img": "Guess1981IndigoEDT.jpg", "nombre": "Guess 1981 Indigo EDT 100ml Dama", "precioBase": 360, "precio": 780 },
+  { "id": 79, "categoria": "damas", "marca": "Guess", "nombreArchivo": "GuessSeductiveFlirt.jpg", "img": "GuessSeductiveFlirt.jpg", "nombre": "Guess Seductive Flirt EDT 75ml Dama", "precioBase": 370, "precio": 790 },
+  { "id": 80, "categoria": "damas", "marca": "Lacoste", "nombreArchivo": "Lacostepourfemmeedp.jpg", "img": "Lacostepourfemmeedp.jpg", "nombre": "Lacoste Pour Femme EDP 90ml", "precioBase": 695, "precio": 1115 },
+  { "id": 81, "categoria": "damas", "marca": "Lacoste", "nombreArchivo": "Eau_de_Lacoste_rose_dep.jpg", "img": "Eau_de_Lacoste_rose_dep.jpg", "nombre": "Pour Elle Rose EDP 100ml Dama", "precioBase": 995, "precio": 1415 },
+  { "id": 82, "categoria": "damas", "marca": "Lacoste", "nombreArchivo": "Eau_De_Lacoste_Rose_Sparkling.jpg", "img": "Eau_De_Lacoste_Rose_Sparkling.jpg", "nombre": "Pour Elle Sparkling EDT 100ml Dama", "precioBase": 950, "precio": 1370 },
+  { "id": 83, "categoria": "damas", "marca": "Lattafa", "nombreArchivo": "LattafaKhamrahDuKhan.jpg", "img": "LattafaKhamrahDuKhan.jpg", "nombre": "Khamrah DuKhan EDP 100ml Dama", "precioBase": 660, "precio": 1080 },
+  { "id": 84, "categoria": "damas", "marca": "Yves Saint Laurent", "nombreArchivo": "LibreL'AbsoluPlatineParfum.jpg", "img": "LibreL'AbsoluPlatineParfum.jpg", "nombre": "Libre L’Absolu Platine Parfum 90ml Dama", "precioBase": 2420, "precio": 2840 },
+  { "id": 85, "categoria": "damas", "marca": "Yves Saint Laurent", "nombreArchivo": "LibreRefilable.jpg", "img": "LibreRefilable.jpg", "nombre": "Libre Refillable EDP 90ml Dama", "precioBase": 2425, "precio": 2845 },
+  { "id": 86, "categoria": "damas", "marca": "Moschino", "nombreArchivo": "MoschinoFreshCoutureEDT.jpg", "img": "MoschinoFreshCoutureEDT.jpg", "nombre": "Fresh Couture EDT 100ml", "precioBase": 670, "precio": 1090 },
+  { "id": 87, "categoria": "damas", "marca": "Moschino", "nombreArchivo": "MoschinoFreshCoutureGoldEDP.jpg", "img": "MoschinoFreshCoutureGoldEDP.jpg", "nombre": "Fresh Couture Gold 100ml", "precioBase": 670, "precio": 1090 },
+  { "id": 88, "categoria": "damas", "marca": "Moschino", "nombreArchivo": "MoschinoFreshCouturePinkEDT.jpg", "img": "MoschinoFreshCouturePinkEDT.jpg", "nombre": "Fresh Couture Pink 100ml", "precioBase": 670, "precio": 1090 },
+  { "id": 89, "categoria": "damas", "marca": "Moschino", "nombreArchivo": "moschino.jpg", "img": "moschino.jpg", "nombre": "Toy 2 EDP 100ml Dama", "precioBase": 895, "precio": 1315 },
+  { "id": 90, "categoria": "damas", "marca": "Ralph Lauren", "nombreArchivo": "Romance_edp_ralph_lauren.jpg", "img": "Romance_edp_ralph_lauren.jpg", "nombre": "Romance EDP 100ml Dama", "precioBase": 960, "precio": 1380 }
+]

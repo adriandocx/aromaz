@@ -1,0 +1,125 @@
+<!-- ================== damas.html ================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfumes Damas - Aromaz</title>
+  <link rel="stylesheet" href="../css/secciones.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- Encabezado con flecha regreso inteligente + buscador -->
+  <header class="header">
+    <a href="../index.html" class="back-icon">
+      <i class="fas fa-arrow-left"></i>
+    </a>
+    <div class="search-box">
+      <input type="text" id="searchDamas" placeholder="Buscar producto">
+      <button onclick="buscarDamas()"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <!-- Filtros con scroll horizontal -->
+  <nav class="filtros">
+    <div class="filtros-scroll">
+      <a href="caballeros.html">Caballeros</a>
+      <span>Damas</span>
+      <a href="arabes.html">Perfumes Árabes</a>
+      <a href="nicho.html">Perfumería Nicho</a>
+      <a href="decants.html">Decants y Sets</a>
+      <a href="mayoreo.html">Mayoreo</a>
+    </div>
+  </nav>
+
+  <!-- Productos (se llena dinámicamente) -->
+  <section class="productos" id="lista-damas"></section>
+
+  <!-- Script: render desde productos.json + búsqueda -->
+  <script>
+  // Carga y render de productos desde JSON
+  async function cargarProductosDamas() {
+    try {
+      const res = await fetch("../js/productos.json", { cache: "no-store" });
+      const data = await res.json();
+      const contenedor = document.getElementById("lista-damas");
+      contenedor.innerHTML = "";
+
+      // Filtrar categoría damas
+      const items = data.filter(p => (p.categoria || "").toLowerCase() === "damas");
+
+      // Orden alfabético por marca+nombre (opcional)
+      items.sort((a,b)=>{
+        const A = `${a.marca||""} ${a.nombre||""}`.toLowerCase();
+        const B = `${b.marca||""} ${b.nombre||""}`.toLowerCase();
+        return A.localeCompare(B);
+      });
+
+      // Crear cards SIN botón de agregar ni carrito, con MARCA pequeña en negritas
+      items.forEach(p => {
+        const precio = Number(p.precio) || 0;
+        const precioOriginal = Number(p.precioOriginal) || 0;
+        const tieneDescuento = precioOriginal > 0 && precio > 0 && precio < precioOriginal;
+        const porcentaje = tieneDescuento
+          ? Math.round((1 - (precio / precioOriginal)) * 100)
+          : 0;
+
+        const card = document.createElement("div");
+        card.className = "producto";
+        card.innerHTML = `
+          <span class="tag">Damas</span>
+          <img src="../img/dama/${p.img}" alt="${p.nombre}">
+          <small class="marca"><strong>${p.marca || ""}</strong></small>
+          <h3>${p.nombre}</h3>
+          <p class="precio">
+            ${precio > 0 ? `MXN $${precio.toLocaleString('es-MX')}` : "Consultar"}
+            ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
+          </p>
+          ${precioOriginal > 0 ? `<p class="precio-original">MXN $${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+        `;
+        contenedor.appendChild(card);
+      });
+    } catch (e) {
+      console.error("Error cargando productos:", e);
+    }
+  }
+
+  // Búsqueda (idéntica a la de caballeros, con Levenshtein)
+  function buscarDamas() {
+    let input = document.getElementById("searchDamas").value.toLowerCase();
+    let productos = document.querySelectorAll("#lista-damas .producto");
+
+    productos.forEach(prod => {
+      let texto = prod.innerText.toLowerCase();
+      if (texto.includes(input) || distanciaLevenshtein(texto, input) <= 3) {
+        prod.style.display = "block";
+      } else {
+        prod.style.display = "none";
+      }
+    });
+  }
+
+  function distanciaLevenshtein(a, b) {
+    const matrix = Array(a.length + 1).fill(null).map(() => Array(b.length + 1).fill(null));
+    for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+    for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j] + 1,
+          matrix[i][j - 1] + 1,
+          matrix[i - 1][j - 1] + costo
+        );
+      }
+    }
+    return matrix[a.length][b.length];
+  }
+
+  cargarProductosDamas();
+  </script>
+
+  <!-- Reutiliza el back inteligente desde script.js (ver punto 3) -->
+  <script src="../js/script.js"></script>
+</body>
+</html>
