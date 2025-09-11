@@ -1,3 +1,4 @@
+<!-- archivo: html/damas.html -->
 <!-- ================== damas.html ================== -->
 <!DOCTYPE html>
 <html lang="es">
@@ -27,8 +28,7 @@
       <span>Damas</span>
       <a href="arabes.html">Perfumes Árabes</a>
       <a href="nicho.html">Perfumería Nicho</a>
-      <a href="decants.html">Decants y Sets</a>
-      <a href="mayoreo.html">Mayoreo</a>
+      <a href="decants.html">Sets</a>
     </div>
   </nav>
 
@@ -37,6 +37,16 @@
 
   <!-- Script: render desde productos.json + búsqueda -->
   <script>
+  /* archivo: html/damas.html */
+
+  // Devuelve la ruta correcta para imágenes de Damas y Sets
+  function imgPathDamas(p){
+    // Si ya trae subcarpeta (ej: "sets/archivo.jpg" o "arabe/..."), úsala tal cual
+    if (p?.img && p.img.includes('/')) return `../img/${p.img.replace(/^\/+/, '')}`;
+    // Si no trae subcarpeta, asumimos carpeta de dama
+    return `../img/dama/${p.img}`;
+  }
+
   // Carga y render de productos desde JSON
   async function cargarProductosDamas() {
     try {
@@ -55,27 +65,33 @@
         return A.localeCompare(B);
       });
 
-      // Crear cards SIN botón de agregar ni carrito, con MARCA pequeña en negritas
-      items.forEach(p => {
+      // Crear cards ENLAZADAS al detalle
+      items.forEach((p, idx) => {
         const precio = Number(p.precio) || 0;
-        const precioOriginal = Number(p.precioOriginal) || 0;
+        const precioOriginal = Number(p.precioOriginal) || 0; // por compatibilidad si existiera
         const tieneDescuento = precioOriginal > 0 && precio > 0 && precio < precioOriginal;
         const porcentaje = tieneDescuento
           ? Math.round((1 - (precio / precioOriginal)) * 100)
           : 0;
 
+        const idSeguro = (typeof p.id !== "undefined") ? p.id : idx; // fallback por si faltara
+
         const card = document.createElement("div");
         card.className = "producto";
         card.innerHTML = `
-          <span class="tag">Damas</span>
-          <img src="../img/dama/${p.img}" alt="${p.nombre}">
-          <small class="marca"><strong>${p.marca || ""}</strong></small>
-          <h3>${p.nombre}</h3>
-          <p class="precio">
-            ${precio > 0 ? `MXN $${precio.toLocaleString('es-MX')}` : "Consultar"}
-            ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
-          </p>
-          ${precioOriginal > 0 ? `<p class="precio-original">MXN $${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+          <a href="/html/producto.html?id=${encodeURIComponent(idSeguro)}"
+             aria-label="Ver detalle de ${p.nombre || 'producto'}"
+             style="text-decoration:none;color:inherit;display:block;">
+            <span class="tag">Damas</span>
+            <img src="${imgPathDamas(p)}" alt="${p.nombre}">
+            <small class="marca"><strong>${p.marca || ""}</strong></small>
+            <h3 class="nombre" title="${p.nombre}">${p.nombre}</h3>
+            <p class="precio">
+              ${precio > 0 ? `MXN $${precio.toLocaleString('es-MX')}` : "Consultar"}
+              ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
+            </p>
+            ${precioOriginal > 0 ? `<p class="precio-original">MXN $${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+          </a>
         `;
         contenedor.appendChild(card);
       });
@@ -119,7 +135,7 @@
   cargarProductosDamas();
   </script>
 
-  <!-- Reutiliza el back inteligente desde script.js (ver punto 3) -->
+  <!-- Back inteligente reutilizable -->
   <script src="../js/script.js"></script>
 </body>
 </html>

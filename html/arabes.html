@@ -1,60 +1,173 @@
-    <!DOCTYPE html>
-    <html lang="es">
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfumes Árabes - Aromaz</title>
-    <link rel="stylesheet" href="../css/secciones.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    </head>
-    <body>
-    <header class="header">
-<a href="../index.html" onclick="event.preventDefault(); if(document.referrer){window.history.back();} else {window.location.href='../index.html';}">
-  <img src="../img/logo.png" alt="Aromaz" class="logo">
-</a>
-        <div class="search-box">
-        <input type="text" id="searchArabes" placeholder="Buscar producto">
-        <button onclick="buscarArabes()"><i class="fas fa-search"></i></button>
-        </div>
-    </header>
+<!-- ================== arabes.html ================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfumes Árabes - Aromaz</title>
+  <link rel="stylesheet" href="../css/secciones.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Encabezado con flecha regreso -->
+  <header class="header">
+    <a href="../index.html" class="back-icon">
+      <i class="fas fa-arrow-left"></i>
+    </a>
+    <div class="search-box">
+      <input type="text" id="searchArabes" placeholder="Buscar producto">
+      <button onclick="buscarArabes()"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
 
-    <nav class="filtros">
-        <a href="caballeros.html">Caballeros</a> | 
-        <a href="damas.html">Damas</a> | 
-        <span>Perfumes Árabes</span> | 
-        <a href="nicho.html">Perfumería Nicho</a> | 
-        <a href="decants.html">Decants y Sets</a> | 
-        <a href="mayoreo.html">Mayoreo</a>
-    </nav>
+  <!-- Filtros con scroll horizontal -->
+  <nav class="filtros">
+    <div class="filtros-scroll">
+      <a href="caballeros.html">Caballeros</a>
+      <a href="damas.html">Damas</a>
+      <span>Perfumes Árabes</span>
+      <a href="nicho.html">Perfumería Nicho</a>
+      <a href="decants.html">Sets</a>
+    </div>
+  </nav>
 
-    <section class="productos" id="lista-arabes">
-        <div class="producto">
-        <span class="tag">Árabes</span>
-        <img src="../img/a1.jpg" alt="Lattafa Oud For Glory">
-        <h3>Oud For Glory – Lattafa – 100ml EDP</h3>
-        <p class="precio">MXN $1,290 <span class="descuento">-25%</span></p>
-        <p class="precio-original">MXN $1,700</p>
-        <button class="add"><i class="fas fa-plus"></i></button>
-        </div>
-        <div class="producto">
-        <span class="tag">Árabes</span>
-        <img src="../img/a2.jpg" alt="Club de Nuit Intense">
-        <h3>Club de Nuit Intense – Armaf – 105ml EDT</h3>
-        <p class="precio">MXN $990 <span class="descuento">-30%</span></p>
-        <p class="precio-original">MXN $1,400</p>
-        <button class="add"><i class="fas fa-plus"></i></button>
-        </div>
-    </section>
+  <!-- Productos (se llena dinámicamente) -->
+  <section class="productos" id="lista-arabes"></section>
 
-    <script>
-    function buscarArabes() {
-        let input = document.getElementById("searchArabes").value.toLowerCase();
-        let productos = document.querySelectorAll("#lista-arabes .producto");
-        productos.forEach(prod => {
-        let texto = prod.innerText.toLowerCase();
-        prod.style.display = texto.includes(input) ? "block" : "none";
-        });
+  <!-- Script: render desde productos.json + búsqueda -->
+  <script>
+  /* archivo: html/arabes.html */
+
+  // Marcas árabes más comunes (por si algún item no trae "marca")
+  const ARAB_BRANDS = [
+    "Lattafa","Rasasi","Armaf","Afnan","Ajmal",
+    "Al Haramain","Swiss Arabian","Nabeel","Khadlaj",
+    "Fragrance World","Asdaaf","Maison Alhambra","Ard Al Zaafaran",
+    "Bharara","Orientica"
+  ];
+
+  function guessArabBrand(nombre = "") {
+    const n = (nombre || "").toLowerCase();
+    for (const b of ARAB_BRANDS) {
+      if (n.includes(b.toLowerCase())) return b;
     }
-    </script>
-    </body>
-    </html>
+    // Heurísticos rápidos
+    if (n.includes("khamrah") || n.includes("yas")) return "Lattafa";
+    if (n.includes("9pm") || n.includes("9am") || n.includes("supremacy")) return "Afnan";
+    if (n.includes("amber oud")) return "Al Haramain";
+    if (n.includes("hawas")) return "Rasasi";
+    if (n.includes("bharara")) return "Bharara";
+    if (n.includes("royal amber") || n.includes("amber rouge")) return "Orientica";
+    return "";
+  }
+
+  // Resolver ruta de imagen sin romper lo que ya tienes subido
+  function imgPathArab(p) {
+    const img = p.img || "";
+    if (img.includes("/")) {
+      // Si ya viene con subcarpeta relativa al folder /img
+      return "/img/" + img.replace(/^\/+/, "");
+    }
+    const cat = (p.categoria || "").toLowerCase();
+    if (cat === "arabes") return "../img/arabe/" + img;
+    if (cat === "caballeros") return "../img/caballero/" + img;
+    if (cat === "damas") return "../img/dama/" + img;
+    // Fallback razonable
+    return "../img/arabe/" + img;
+  }
+
+  // Carga y render de productos desde JSON
+  async function cargarProductosArabes() {
+    try {
+      const res = await fetch("../js/productos.json", { cache: "no-store" });
+      const data = await res.json();
+      const contenedor = document.getElementById("lista-arabes");
+      contenedor.innerHTML = "";
+
+      // Filtrar estrictamente por categoría "arabes" para evitar colados
+      const items = data.filter(p => (p.categoria || "").toLowerCase() === "arabes");
+
+      if (!items.length) {
+        contenedor.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; color:#555; padding:20px;">
+            Aún no hay productos árabes en el catálogo. Agrega algunos a <code>js/productos.json</code>
+            con <b>"categoria": "arabes"</b> y se mostrarán aquí.
+          </div>
+        `;
+        return;
+      }
+
+      // Crear cards enlazadas al detalle (igual que en caballeros)
+      items.forEach((p, idx) => {
+        const precio = Number(p.precio) || 0;
+        const precioOriginal = Number(p.precioOriginal) || 0;
+        const tieneDescuento = precioOriginal > 0 && precio > 0 && precio < precioOriginal;
+        const porcentaje = tieneDescuento
+          ? Math.round((1 - (precio / precioOriginal)) * 100)
+          : 0;
+
+        const brand = p.marca || guessArabBrand(p.nombre || "");
+        const idSeguro = (typeof p.id !== "undefined") ? p.id : idx;
+
+        const card = document.createElement("div");
+        card.className = "producto";
+        card.innerHTML = `
+          <a href="/html/producto.html?id=${encodeURIComponent(idSeguro)}"
+             aria-label="Ver detalle de ${p.nombre || 'producto'}"
+             style="text-decoration:none;color:inherit;display:block;">
+            <span class="tag">Árabes</span>
+            <img src="${imgPathArab(p)}" alt="${p.nombre}">
+            ${brand ? `<span class="marca"><b>${brand}</b></span>` : `<span class="marca">&nbsp;</span>`}
+            <h3 class="nombre" title="${p.nombre}">${p.nombre}</h3>
+            <p class="precio">
+              $${precio.toLocaleString('es-MX')}
+              ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
+            </p>
+            ${precioOriginal > 0 ? `<p class="precio-original">$${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+          </a>
+        `;
+        contenedor.appendChild(card);
+      });
+    } catch (e) {
+      console.error("Error cargando productos árabes:", e);
+    }
+  }
+
+  // Búsqueda con Levenshtein (misma experiencia que caballeros)
+  function buscarArabes() {
+    const input = document.getElementById("searchArabes").value.toLowerCase();
+    const productos = document.querySelectorAll("#lista-arabes .producto");
+
+    productos.forEach(prod => {
+      const texto = prod.innerText.toLowerCase();
+      if (texto.includes(input) || distanciaLevenshtein(texto, input) <= 3) {
+        prod.style.display = "block";
+      } else {
+        prod.style.display = "none";
+      }
+    });
+  }
+
+  function distanciaLevenshtein(a, b) {
+    const matrix = Array(a.length + 1).fill(null).map(() => Array(b.length + 1).fill(null));
+    for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+    for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j] + 1,
+          matrix[i][j - 1] + 1,
+          matrix[i - 1][j - 1] + costo
+        );
+      }
+    }
+    return matrix[a.length][b.length];
+  }
+
+  // Ejecutar carga al abrir la página
+  cargarProductosArabes();
+  </script>
+</body>
+</html>

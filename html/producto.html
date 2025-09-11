@@ -1,0 +1,373 @@
+<!-- archivo: /html/producto.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detalle de producto - Aromaz</title>
+  <link rel="stylesheet" href="/css/secciones.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ====== Estilos locales mínimos para detalle ====== */
+    .detalle {
+      max-width: 1100px; margin: 16px auto; padding: 16px;
+      display: grid; grid-template-columns: 1fr; gap: 20px;
+      background: #fff; border: 1px solid #eee; border-radius: 12px;
+    }
+
+    .detalle .galeria { position: relative; text-align: center; }
+    .detalle .galeria img {
+      max-width: 320px; width: 100%; object-fit: contain;
+      border-radius: 10px; aspect-ratio: 3/4; background:#f6f6f6;
+    }
+
+    /* ===== Contenedor legacy (lo dejamos por compatibilidad) ===== */
+    .galeria .tags-overlay{
+      position:absolute; left:10px; bottom:10px; display:flex; gap:8px; flex-wrap:nowrap; z-index:2;
+    }
+
+    /* ===== Chips base ===== */
+    .tag,
+    .pill {
+      display:inline-block;
+      font-size:12px;
+      padding:3px 8px;
+      border-radius:999px;
+      white-space: nowrap;
+      font-weight: 700;
+      color:#fff;
+    }
+
+    /* ===== Posiciones ABS independientes para que no se amontonen ===== */
+    .tag--cat     { position:absolute; top:10px;    left:10px; }
+    .pill--fiesta { position:absolute; bottom:10px; left:10px; }
+    .pill--status { position:absolute; bottom:10px; right:10px; }
+
+    /* ===== Colores por categoría ===== */
+    .tag--cat.is-caballeros{ background:#2563eb; }  /* azul */
+    .tag--cat.is-damas{      background:#e83e8c; }  /* rosa */
+    .tag--cat.is-arabes{     background:#b58900; }  /* dorado */
+    .tag--cat.is-nicho{      background:#6f42c1; }  /* morado */
+    .tag--cat.is-decants{    background:#6c757d; }  /* gris */
+
+    /* Fiesta rojo */
+    .pill--fiesta{ background:#dc3545; }
+
+    /* Estado */
+    .pill--ok  { background:#16a34a; } /* verde */
+    .pill--bad { background:#6c757d; } /* gris */
+
+    /* ===== Info del producto ===== */
+    .detalle .data h1 { font-size: 20px; margin-bottom: 8px; }
+    .precio-xl { font-size: 28px; font-weight: 800; margin: 10px 0 6px; }
+    .precio-original { text-decoration: line-through; color:#888; font-size:14px; }
+    .bloque { margin: 12px 0; }
+    .bloque h3 { font-size: 14px; color:#333; margin-bottom:6px; }
+    .ul-inline { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; }
+    .ul-inline li { background:#f4f6f8; padding:6px 10px; border-radius:8px; font-size:13px; color:#333; }
+    .grid-sugeridos { display:grid; gap:12px; grid-template-columns: repeat(2, 1fr); }
+
+    @media (min-width: 920px){
+      .detalle { grid-template-columns: 420px 1fr; }
+      .grid-sugeridos { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .producto a { text-decoration: none; color: inherit; display:block; }
+    .desc-text { color:#333; line-height:1.55; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/index.html" class="back-icon"><i class="fas fa-arrow-left"></i></a>
+    <div class="search-box">
+      <input type="text" id="q" placeholder="Buscar… (en toda la tienda)">
+      <button id="go"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <main class="detalle" id="detalle">
+    <div class="galeria">
+      <img id="foto" alt="">
+      <!-- contenedor legacy: lo mantenemos, aunque los chips ahora se insertan con ABS -->
+      <div id="tags" class="tags-overlay"></div>
+    </div>
+
+    <div class="data">
+      <div id="tagsInline"></div>
+      <h1 id="titulo"></h1>
+      <div class="precio-xl" id="precio"></div>
+      <div class="precio-original" id="precioOriginal"></div>
+
+      <div class="bloque" id="marcaWrap"></div>
+
+      <!-- Descripción (opcional) -->
+      <div class="bloque" id="descWrap" style="display:none;">
+        <h3>Descripción</h3>
+        <div id="desc" class="desc-text"></div>
+      </div>
+
+      <div class="bloque" id="caracWrap">
+        <h3>Características</h3>
+        <ul class="ul-inline" id="carac"></ul>
+      </div>
+
+      <div class="bloque" id="notasWrap">
+        <h3>Notas</h3>
+        <ul class="ul-inline" id="notas"></ul>
+      </div>
+
+      <div class="bloque" id="ocasionesWrap">
+        <h3>Ocasiones</h3>
+        <ul class="ul-inline" id="ocasiones"></ul>
+      </div>
+
+      <div class="bloque" id="tempoWrap">
+        <h3>Temporada / Clima</h3>
+        <ul class="ul-inline" id="tempo"></ul>
+      </div>
+
+      <div class="bloque">
+        <h3>Métodos de pago</h3>
+        <ul class="ul-inline">
+          <li>Tarjeta / Transferencia</li>
+          <li>Efectivo (punto de entrega)</li>
+          <li>Meses sin intereses (según promo)</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <section style="max-width:1100px;margin:8px auto 24px;padding:0 16px;">
+    <h3 style="margin:8px 0;">También te puede gustar</h3>
+    <div id="sugeridos" class="grid-sugeridos"></div>
+  </section>
+
+  <script>
+    /* archivo: /html/producto.html */
+
+    const $ = s => document.querySelector(s);
+
+    function imgPath(p){
+      // respeta rutas con subcarpetas si existen
+      if (p.img && p.img.includes('/')) return '/img/' + p.img.replace(/^\/+/, '');
+      const cat = (p.categoria||'').toLowerCase();
+      if (cat === 'damas')   return '/img/dama/' + p.img;
+      if (cat === 'arabes')  return '/img/arabe/' + p.img;
+      if (cat === 'decants') return '/img/decants/' + p.img;
+      return '/img/caballero/' + p.img;
+    }
+
+    function money(n){
+      const num = Number(n);
+      if (!num) return 'Consultar';
+      return '$' + num.toLocaleString('es-MX');
+    }
+
+    function setPageTitle(name){
+      const base = 'Detalle de producto - Aromaz';
+      document.title = name ? `${name} – Aromaz` : base;
+    }
+
+    function shuffle(arr){
+      for(let i=arr.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [arr[i],arr[j]]=[arr[j],arr[i]];
+      }
+      return arr;
+    }
+
+    function createJsonLd(p){
+      const disponible = (typeof p.disponible === 'boolean') ? p.disponible : true;
+      const availability = disponible ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+      const price = (Number(p.precio)||0).toFixed(0);
+      const imgAbs = new URL(imgPath(p), location.origin).href;
+      const urlAbs = `${location.origin}/html/producto.html?id=${encodeURIComponent(p.id)}`;
+
+      let temperaturaIdeal = '';
+      if (p.temperaturaIdeal) {
+        temperaturaIdeal = Array.isArray(p.temperaturaIdeal) ? p.temperaturaIdeal.join(', ') : String(p.temperaturaIdeal);
+      } else {
+        const partes = [];
+        if (Array.isArray(p.clima) && p.clima.length) partes.push('Clima: ' + p.clima.join(', '));
+        if (Array.isArray(p.temporada) && p.temporada.length) partes.push('Temporada: ' + p.temporada.join(', '));
+        temperaturaIdeal = partes.join(' | ');
+      }
+
+      let ocasionIdeal = '';
+      if (p.ocasionIdeal) {
+        ocasionIdeal = Array.isArray(p.ocasionIdeal) ? p.ocasionIdeal.join(', ') : String(p.ocasionIdeal);
+      } else if (Array.isArray(p.ocasiones) && p.ocasiones.length) {
+        ocasionIdeal = p.ocasiones.join(', ');
+      }
+
+      const json = {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": p.nombre || "",
+        "image": imgAbs,
+        "brand": p.marca ? { "@type": "Brand", "name": p.marca } : undefined,
+        "category": p.categoria || "Perfume",
+        "description": p.descripcion || "",
+        "sku": String(p.id || ""),
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "MXN",
+          "price": (Number(p.precio) ? String(price) : undefined),
+          "availability": availability,
+          "url": urlAbs,
+          "itemCondition": "https://schema.org/NewCondition"
+        },
+        "additionalProperty": [
+          temperaturaIdeal ? { "@type": "PropertyValue", "name": "Temperatura ideal", "value": temperaturaIdeal } : null,
+          ocasionIdeal ? { "@type": "PropertyValue", "name": "Ocasión ideal", "value": ocasionIdeal } : null
+        ].filter(Boolean)
+      };
+
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(json, null, 2);
+      document.head.appendChild(script);
+    }
+
+    async function main(){
+      const params = new URLSearchParams(location.search);
+      const id = Number(params.get('id'));
+      if (!Number.isFinite(id)) { location.href = '/index.html'; return; }
+
+      const res = await fetch('/js/productos.json', { cache: 'no-store' });
+      const data = await res.json();
+
+      const p = data.find(x => Number(x.id) === id);
+      if(!p){ location.href = '/index.html'; return; }
+
+      // ===== Chips en posiciones independientes =====
+      const galeria = document.querySelector('.galeria');
+
+      // Categoría (color por cat y arriba-izquierda)
+      const catName  = (p.categoria||'Caballeros');
+      const catLower = catName.toLowerCase();
+      const catTag = document.createElement('span');
+      catTag.className = 'tag tag--cat is-' + catLower;
+      catTag.textContent = catName.charAt(0).toUpperCase() + catName.slice(1);
+      galeria.appendChild(catTag);
+
+      // Fiesta (abajo-izquierda) si aplica
+      if (Array.isArray(p.tags) && p.tags.includes('fiesta')){
+        const fiesta = document.createElement('span');
+        fiesta.className = 'pill pill--fiesta';
+        fiesta.textContent = 'Fiesta';
+        galeria.appendChild(fiesta);
+      }
+
+      // Disponible / Agotado (abajo-derecha)
+      const disponible = (typeof p.disponible === 'boolean') ? p.disponible : true;
+      const status = document.createElement('span');
+      status.className = 'pill pill--status ' + (disponible ? 'pill--ok' : 'pill--bad');
+      status.textContent = disponible ? 'Disponible' : 'Agotado';
+      galeria.appendChild(status);
+
+      // ===== Título, imagen y precios =====
+      $('#titulo').textContent = p.nombre || '';
+      setPageTitle(p.nombre || '');
+      $('#foto').src = imgPath(p);
+      $('#foto').alt = p.nombre || '';
+
+      $('#precio').textContent = money(p.precio);
+      if (p.precioOriginal && Number(p.precioOriginal)>0) {
+        $('#precioOriginal').textContent = money(p.precioOriginal);
+      } else {
+        $('#precioOriginal').style.display = 'none';
+      }
+
+      // Marca
+      if (p.marca){
+        $('#marcaWrap').innerHTML = `<span class="pill" style="background:#eef4ff;color:#2563eb;"> <b>Marca:</b> ${p.marca}</span>`;
+      } else {
+        $('#marcaWrap').style.display = 'none';
+      }
+
+      // Descripción (opcional)
+      if (p.descripcion) {
+        $('#desc').textContent = p.descripcion;
+        $('#descWrap').style.display = '';
+      }
+
+      // Características
+      const carac = [
+        p.concentracion ? `Concentración: ${p.concentracion}` : '',
+        p.familia ? `Familia: ${p.familia}` : '',
+        p.longevidad ? `Longevidad: ${p.longevidad}` : '',
+        p.proyeccion ? `Proyección: ${p.proyeccion}` : '',
+        p.presentacion ? `Presentación: ${p.presentacion}` : '',
+        p.genero ? `Género: ${p.genero}` : ''
+      ].filter(Boolean);
+      if (carac.length) $('#carac').innerHTML = carac.map(x => `<li>${x}</li>`).join('');
+      else $('#caracWrap').style.display = 'none';
+
+      // Notas
+      const notas = Array.isArray(p.notas) ? p.notas : [];
+      if (notas.length) $('#notas').innerHTML = notas.map(n => `<li>${n}</li>`).join('');
+      else $('#notasWrap').style.display = 'none';
+
+      // Ocasiones
+      const oc = Array.isArray(p.ocasiones) ? p.ocasiones : [];
+      if (oc.length) $('#ocasiones').innerHTML = oc.map(n => `<li>${n}</li>`).join('');
+      else $('#ocasionesWrap').style.display = 'none';
+
+      // Temporada/Clima
+      const tempo = [];
+      (p.temporada||[]).forEach(t => tempo.push(`Temporada: ${t}`));
+      (p.clima||[]).forEach(t => tempo.push(`Clima: ${t}`));
+      if (tempo.length) $('#tempo').innerHTML = tempo.map(n => `<li>${n}</li>`).join('');
+      else $('#tempoWrap').style.display = 'none';
+
+      // ===== Sugeridos: marca -> categoría -> aleatorio =====
+      const sugeridosCont = $('#sugeridos');
+      const mismosId = x => x.id !== p.id;
+      const mismaMarca = x => p.marca && x.marca && x.marca.toLowerCase() === p.marca.toLowerCase();
+      const mismaCat   = x => (x.categoria||'').toLowerCase() === (p.categoria||'').toLowerCase();
+
+      const poolMarca = shuffle([...data].filter(mismosId).filter(mismaMarca));
+      const poolCat   = shuffle([...data].filter(mismosId).filter(mismaCat));
+      const poolExtra = shuffle([...data].filter(mismosId));
+
+      const elegidos = [];
+      poolMarca.forEach(x => { if (elegidos.length<8) elegidos.push(x); });
+      poolCat.forEach(x => { if (elegidos.length<8 && !elegidos.includes(x)) elegidos.push(x); });
+      poolExtra.forEach(x => { if (elegidos.length<8 && !elegidos.includes(x)) elegidos.push(x); });
+
+      elegidos.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'producto';
+        card.innerHTML = `
+          <a href="/html/producto.html?id=${s.id}" aria-label="Ver detalle de ${s.nombre}">
+            <span class="tag" style="position:absolute;top:10px;left:10px;background:#0077cc">
+              ${(s.categoria||'caballeros').replace(/^\w/,c=>c.toUpperCase())}
+            </span>
+            <img src="${imgPath(s)}" alt="${s.nombre}">
+            ${s.marca ? `<small class="marca"><strong>${s.marca}</strong></small>` : ''}
+            <h3 class="nombre">${s.nombre}</h3>
+            <p class="precio">${money(s.precio)}</p>
+          </a>
+        `;
+        sugeridosCont.appendChild(card);
+      });
+
+      // Búsqueda rápida desde el detalle (salta a index con ?q=)
+      document.getElementById('go').addEventListener('click', ()=>{
+        const q = document.getElementById('q').value.trim();
+        if(q) location.href = `/index.html?q=${encodeURIComponent(q)}`;
+      });
+
+      // JSON-LD
+      createJsonLd(p);
+    }
+
+    main();
+  </script>
+
+  <!-- Back inteligente y utilidades globales -->
+  <script src="../js/script.js"></script>
+</body>
+</html>

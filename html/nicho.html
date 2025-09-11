@@ -1,3 +1,4 @@
+<!-- archivo: html/nicho.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,9 +10,10 @@
 </head>
 <body>
   <header class="header">
-<a href="../index.html" onclick="event.preventDefault(); if(document.referrer){window.history.back();} else {window.location.href='../index.html';}">
-  <img src="../img/logo.png" alt="Aromaz" class="logo">
-</a>
+    <!-- Back inteligente con logo (como tenías) -->
+    <a href="../index.html" onclick="event.preventDefault(); if(document.referrer){window.history.back();} else {window.location.href='../index.html';}">
+      <img src="../img/logo.png" alt="Aromaz" class="logo">
+    </a>
     <div class="search-box">
       <input type="text" id="searchNicho" placeholder="Buscar producto">
       <button onclick="buscarNicho()"><i class="fas fa-search"></i></button>
@@ -19,42 +21,104 @@
   </header>
 
   <nav class="filtros">
-    <a href="caballeros.html">Caballeros</a> | 
-    <a href="damas.html">Damas</a> | 
-    <a href="arabes.html">Perfumes Árabes</a> | 
-    <span>Perfumería Nicho</span> | 
-    <a href="decants.html">Decants y Sets</a> | 
-    <a href="mayoreo.html">Mayoreo</a>
+    <div class="filtros-scroll">
+      <a href="caballeros.html">Caballeros</a>
+      <a href="damas.html">Damas</a>
+      <a href="arabes.html">Perfumes Árabes</a>
+      <span>Perfumería Nicho</span>
+      <a href="decants.html">Sets</a>
+    </div>
   </nav>
 
-  <section class="productos" id="lista-nicho">
-    <div class="producto">
-      <span class="tag">Nicho</span>
-      <img src="../img/n1.jpg" alt="Aventus">
-      <h3>Aventus – Creed – 100ml EDP</h3>
-      <p class="precio">MXN $8,990 <span class="descuento">-10%</span></p>
-      <p class="precio-original">MXN $9,900</p>
-      <button class="add"><i class="fas fa-plus"></i></button>
-    </div>
-    <div class="producto">
-      <span class="tag">Nicho</span>
-      <img src="../img/n2.jpg" alt="Baccarat Rouge 540">
-      <h3>Baccarat Rouge 540 – MFK – 70ml EDP</h3>
-      <p class="precio">MXN $7,500 <span class="descuento">-12%</span></p>
-      <p class="precio-original">MXN $8,500</p>
-      <button class="add"><i class="fas fa-plus"></i></button>
-    </div>
-  </section>
+  <section class="productos" id="lista-nicho"></section>
 
   <script>
+  /* archivo: html/nicho.html */
+
+  // Heurística de marcas nicho
+  const NICHO_BRANDS = [
+    "Creed","Maison Francis Kurkdjian","MFK","Amouage","Parfums de Marly",
+    "Initio","Xerjoff","Nasomatto","Byredo","Le Labo","Diptyque","Tom Ford Private Blend",
+    "Kilian","Roja","Zoologist","Tiziana Terenzi","Mancera","Montale"
+  ];
+
+  function isNichoBrand(brandOrName=""){
+    const s = (brandOrName||"").toLowerCase();
+    return NICHO_BRANDS.some(b => s.includes(b.toLowerCase()));
+  }
+
+  function imgPathNicho(p){
+    if (p.img && p.img.includes('/')) return '/img/' + p.img.replace(/^\/+/,'');
+    const cat = (p.categoria||'').toLowerCase();
+    if (cat === 'damas') return '/img/dama/' + p.img;
+    if (cat === 'caballeros') return '/img/caballero/' + p.img;
+    if (cat === 'nicho') return '/img/nicho/' + p.img;
+    return '/img/nicho/' + p.img; // fallback
+  }
+
+  async function cargarNicho(){
+    try{
+      const res = await fetch("../js/productos.json", { cache: "no-store" });
+      const data = await res.json();
+      const cont = document.getElementById("lista-nicho");
+      cont.innerHTML = "";
+
+      const items = data.filter(p=>{
+        const cat = (p.categoria||"").toLowerCase();
+        const tagNicho = Array.isArray(p.tags) && p.tags.some(t => String(t).toLowerCase()==="nicho");
+        const brandHit = isNichoBrand(p.marca||p.nombre||"");
+        return cat === "nicho" || tagNicho || brandHit;
+      });
+
+      if (!items.length){
+        cont.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; color:#555; padding:20px;">
+            Aún no hay productos de nicho en el catálogo. Agrega algunos a <code>js/productos.json</code>
+            con <b>"categoria": "nicho"</b> o una marca nicho, y se mostrarán aquí.
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach((p, idx)=>{
+        const precio = Number(p.precio)||0;
+        const precioOriginal = Number(p.precioOriginal)||0;
+        const tieneDescuento = precioOriginal>0 && precio>0 && precio<precioOriginal;
+        const porcentaje = tieneDescuento ? Math.round((1 - (precio/precioOriginal))*100) : 0;
+        const idSeguro = (typeof p.id !== "undefined") ? p.id : idx;
+
+        const card = document.createElement("div");
+        card.className = "producto";
+        card.innerHTML = `
+          <a href="/html/producto.html?id=${encodeURIComponent(idSeguro)}"
+             aria-label="Ver detalle de ${p.nombre || 'producto'}"
+             style="text-decoration:none;color:inherit;display:block;">
+            <span class="tag">Nicho</span>
+            <img src="${imgPathNicho(p)}" alt="${p.nombre}">
+            ${p.marca ? `<span class="marca"><b>${p.marca}</b></span>` : `<span class="marca">&nbsp;</span>`}
+            <h3 class="nombre" title="${p.nombre}">${p.nombre}</h3>
+            <p class="precio">
+              ${precio>0 ? `MXN $${precio.toLocaleString('es-MX')}` : "Consultar"}
+              ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
+            </p>
+            ${precioOriginal>0 ? `<p class="precio-original">MXN $${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+          </a>
+        `;
+        cont.appendChild(card);
+      });
+    }catch(e){
+      console.error("Error cargando nicho:", e);
+    }
+  }
+
   function buscarNicho() {
-    let input = document.getElementById("searchNicho").value.toLowerCase();
-    let productos = document.querySelectorAll("#lista-nicho .producto");
-    productos.forEach(prod => {
-      let texto = prod.innerText.toLowerCase();
-      prod.style.display = texto.includes(input) ? "block" : "none";
+    const q = document.getElementById("searchNicho").value.toLowerCase();
+    document.querySelectorAll("#lista-nicho .producto").forEach(el=>{
+      el.style.display = el.innerText.toLowerCase().includes(q) ? "block" : "none";
     });
   }
+
+  cargarNicho();
   </script>
 </body>
 </html>

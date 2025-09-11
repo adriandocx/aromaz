@@ -1,3 +1,4 @@
+<!-- archivo: index.html -->
 <!-- ================== index.html ================== -->
 <!DOCTYPE html>
 <html lang="es">
@@ -7,6 +8,65 @@
   <title>Aromaz</title>
   <link rel="stylesheet" href="css/style.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Estilos locales mínimos (no tocan tus CSS globales) -->
+  <style>
+    /* ===== Resultados de búsqueda global ===== */
+    .resultados { padding: 30px 15px; background:#fff; }
+    .resultados h2 { margin-bottom: 12px; font-size: 1.6rem; color:#111; text-align:center; }
+    .resultados-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* móvil: 2 */
+      gap: 15px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .resultado-card {
+      background:#fff; border-radius:12px; text-align:center; padding:12px;
+      box-shadow:0 3px 6px rgba(0,0,0,0.05);
+      border:1px solid #eee; position:relative;
+    }
+    .resultado-card a { text-decoration:none; color:inherit; display:block; }
+    .resultado-card img { width:100%; max-width:150px; height:auto; object-fit:contain; aspect-ratio:3/4; background:#f6f6f6; border-radius:8px; }
+    .resultado-card .tag {
+      position:absolute; top:10px; left:10px; background:#000; color:#fff;
+      font-size:11px; padding:3px 6px; border-radius:6px;
+    }
+    .resultado-card .marca { display:block; font-size:11px; font-weight:700; opacity:.9; margin-top:6px; }
+    .resultado-card h3 { margin:6px 0 4px; font-size:14px; color:#333;
+      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:18px; min-height:36px;
+    }
+    .resultado-card .precio { font-weight:700; margin-top:auto; }
+    @media (min-width: 768px){
+      .resultados-grid { grid-template-columns: repeat(4, 1fr); } /* tablet/desktop: 4 */
+    }
+    .resultados-vacio { text-align:center; color:#555; padding:12px 0 4px; }
+
+    /* ===== Logos de pagos más bonitos ===== */
+    footer .payments {
+      display:flex; justify-content:center; gap:14px; flex-wrap:wrap;
+    }
+    footer .payments img{
+      height:34px; width:auto;
+      background:#fff; padding:6px 10px; border-radius:8px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.08);
+      border:1px solid #eee; object-fit:contain;
+    }
+    footer .pay-note{
+      color:#999; font-size:.9rem; margin-top:6px;
+    }
+
+    /* ===== Previews: controlar tamaño en pantallas grandes ===== */
+    .grid-preview.caballeros-preview { grid-template-columns: repeat(2, 1fr); }
+    .grid-preview.caballeros-preview .card { padding:12px; background:#f4f4f4; border-radius:10px; text-align:center; }
+    .grid-preview.caballeros-preview .card img { width:100%; max-width:120px; height:140px; object-fit:contain; margin:0 auto 8px; }
+    .grid-preview.caballeros-preview .card h3 { font-size:.95rem; }
+
+    @media (min-width: 768px){
+      .grid-preview.caballeros-preview { grid-template-columns: repeat(4, 1fr); }
+      .grid-preview.caballeros-preview .card img { max-width:120px; height:140px; }
+    }
+  </style>
 </head>
 <body>
   <!-- Pantalla de bienvenida -->
@@ -16,28 +76,23 @@
     <p>¿A qué quieres oler hoy?</p>
   </section>
 
-  <!-- ===== Buscador global (reciclable) ===== -->
+  <!-- ===== Buscador global (en todo el catálogo) ===== -->
   <section class="site-search">
     <div class="search-bar">
       <input type="text" id="searchIndex" placeholder="Buscar perfume...">
-      <button type="button" aria-label="Buscar">
+      <button type="button" id="btnSearchGlobal" aria-label="Buscar">
         <i class="fas fa-search"></i>
       </button>
     </div>
   </section>
 
-  <!-- Más Vendidos con scroll -->
+  <!-- Más Vendidos con scroll (12 MIXTOS desde JSON en patrón solicitado) -->
   <section class="destacados">
     <h2>Más Vendidos</h2>
     <div class="vendidos-wrapper">
       <button class="arrow left" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
-      <div class="scroll-vendidos">
-        <div class="card"><img src="img/caballero/bad_boy_cobalt.jpg" alt="Bad Boy Cobalt"><h3>Bad Boy Cobalt - CH</h3></div>
-        <div class="card"><img src="img/caballero/dylan_blue.png" alt="Dylan Blue"><h3>Dylan Blue - Versace</h3></div>
-        <div class="card"><img src="img/caballero/legend_spirit.png" alt="Legend Spirit"><h3>Legend Spirit - Montblanc</h3></div>
-        <div class="card"><img src="img/caballero/le_beau_edt.png" alt="Le Beau EDT"><h3>Le Beau EDT - JPG</h3></div>
-        <div class="card"><img src="img/caballero/coach.png" alt="Coach for Men"><h3>Coach for Men - EDT</h3></div>
-        <div class="card"><img src="img/caballero/hawas_ice.png" alt="Hawas Ice"><h3>Hawas Ice - Rasasi</h3></div>
+      <div class="scroll-vendidos" id="scroll-vendidos">
+        <!-- Se inyectan 12 cards desde productos.json -->
       </div>
       <button class="arrow right" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
     </div>
@@ -74,13 +129,13 @@
       </div>
       <div class="categoria">
         <img src="img/categorias/categoria_decants.png" alt="Decants y Sets">
-        <h3>Decants y Sets</h3>
+        <h3>Sets</h3>
         <a href="html/decants.html" class="btn-explorar">Explorar</a>
       </div>
     </div>
   </section>
 
-  <!-- Preview Caballeros (2 x 4) -->
+  <!-- Preview Caballeros (2 x 4) dinámico desde JSON -->
   <section class="preview">
     <div class="preview-header">
       <span class="tag">Caballeros</span>
@@ -88,21 +143,38 @@
     </div>
 
     <div class="grid-preview caballeros-preview" id="caballeros-lista">
-      <div class="card"><img src="img/caballero/coach.png" alt="Bleu de Chanel"><h3>Bleu de Chanel</h3></div>
-      <div class="card"><img src="img/caballero/profondo.jpg" alt="Acqua di Gio Profondo"><h3>Acqua di Gio Profondo</h3></div>
-      <div class="card"><img src="img/caballero/explorer.jpg" alt="Explorer"><h3>Explorer Montblanc</h3></div>
-      <div class="card"><img src="img/caballero/af_authentic.jpg" alt="A&F Authentic"><h3>A&F Authentic</h3></div>
-      <div class="card"><img src="img/caballero/eros_edt.jpg" alt="Eros EDT"><h3>Versace Eros EDT</h3></div>
-      <div class="card"><img src="img/caballero/infinite_edp.jpg" alt="Boss Bottled Infinite"><h3>Boss Bottled Infinite</h3></div>
-      <div class="card"><img src="img/caballero/kenzo_hommeedp.png" alt="Kenzo Homme EDP"><h3>Kenzo Homme EDP</h3></div>
-      <div class="card"><img src="img/caballero/bad_boy_cobalt.jpg" alt="Ultra Male JPG"><h3>Ultra Male JPG</h3></div>
+      <!-- Se inyectan 8 items desde productos.json -->
     </div>
+  </section>
+
+  <!-- Preview Damas (2 x 4) dinámico desde JSON -->
+  <section class="preview">
+    <div class="preview-header">
+      <span class="tag">Damas</span>
+      <button class="btn-mas" onclick="window.location.href='html/damas.html'">Más</button>
+    </div>
+
+    <div class="grid-preview caballeros-preview" id="damas-lista">
+      <!-- Se inyectan 8 items desde productos.json -->
+    </div>
+  </section>
+
+  <!-- Resultados de búsqueda global -->
+  <section class="resultados" id="resultados" style="display:none;">
+    <h2>Resultados</h2>
+    <div class="resultados-grid" id="resultados-grid"></div>
+    <div id="resultados-vacio" class="resultados-vacio" style="display:none;">Sin resultados para tu búsqueda.</div>
   </section>
 
   <!-- Footer -->
   <footer>
     <p>&copy; 2025 Aromaz. Todos los derechos reservados.</p>
     <p><a href="mailto:aromaz.zj@gmail.com">aromaz.zj@gmail.com</a></p>
+
+    <!-- Nota sutil de métodos de pago -->
+    <p class="pay-note">Métodos de pago: tarjeta, transferencia, efectivo en punto de entrega y meses sin intereses (según promoción).</p>
+
+    <!-- Logos de pago con estilo mejorado -->
     <div class="payments">
       <img src="img/logos/oxxo.png" alt="OXXO">
       <img src="img/logos/paypal.png" alt="PayPal">
@@ -110,21 +182,231 @@
       <img src="img/logos/mastercard.png" alt="Mastercard">
       <img src="img/logos/cash.png" alt="Efectivo">
     </div>
+
     <div class="social-icons">
-      <a href="https://wa.me/5211234567890" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
-      <a href="https://instagram.com/tuusuario" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/524621284103" target="_blank" class="whatsapp" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://www.instagram.com/aromaz.o?igsh=bml5MjIxN3QwZmdm" target="_blank" class="instagram" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
     </div>
   </footer>
 
-  <!-- Script scroll de vendidos -->
+  <!-- Scripts específicos de index -->
   <script>
-    const scrollVendidos = document.querySelector('.scroll-vendidos');
-    document.querySelector('.arrow.left').addEventListener('click', () => {
-      scrollVendidos.scrollBy({ left: -200, behavior: 'smooth' });
-    });
-    document.querySelector('.arrow.right').addEventListener('click', () => {
-      scrollVendidos.scrollBy({ left: 200, behavior: 'smooth' });
-    });
+    /* archivo: index.html */
+
+    // ===== Helpers =====
+    function imgPath(p){
+      if (p.img && p.img.includes('/')) return 'img/' + p.img.replace(/^\/+/,'');
+      const cat = (p.categoria||'').toLowerCase();
+      if (cat === 'damas') return 'img/dama/' + p.img;
+      return 'img/caballero/' + p.img; // fallback caballeros
+    }
+    function money(n){ return '$' + (Number(n)||0).toLocaleString('es-MX'); }
+
+    // ===== Data =====
+    let DATA = [];
+    async function cargarData(){
+      const res = await fetch('js/productos.json', { cache: 'no-store' });
+      DATA = await res.json();
+    }
+
+    // ===== Más Vendidos: 12 MIXTOS con patrón solicitado =====
+    function renderMasVendidos(){
+      const target = document.getElementById('scroll-vendidos');
+      target.innerHTML = '';
+
+      // IDs de HOMBRE (los que pediste)
+      const menIds = [6, 8, 12, 20, 31, 30]; // bad_boy_cobalt, blanc_edt, CK One Shock 200ml EDT, eros_edp, Le Beau Paradise, le_beau_edt
+
+      const indexById = new Map(DATA.map(p => [Number(p.id), p]));
+      const hombres = menIds.map(id => indexById.get(id)).filter(Boolean);
+
+      const damas = DATA.filter(p => (p.categoria||'').toLowerCase()==='damas');
+
+      // Patrón: H, W, W, W, H, W, H, W, W, H, W, W
+      const pattern = ['H','W','W','W','H','W','H','W','W','H','W','W'];
+
+      let h = 0, w = 0;
+      const seleccion = [];
+      for (const slot of pattern) {
+        if (slot === 'H') {
+          if (h < hombres.length) {
+            seleccion.push(hombres[h++]);
+          } else if (w < damas.length) { // fallback mujer si faltan hombres
+            seleccion.push(damas[w++]);
+          }
+        } else {
+          if (w < damas.length) {
+            seleccion.push(damas[w++]);
+          } else if (h < hombres.length) { // fallback hombre si faltan damas
+            seleccion.push(hombres[h++]);
+          }
+        }
+        if (seleccion.length >= 12) break;
+      }
+      // Si aún faltan, rellena con lo que haya
+      const usados = new Set(seleccion.map(p=>p && p.id));
+      if (seleccion.length < 12) {
+        DATA.forEach(p => {
+          if (seleccion.length < 12 && !usados.has(p.id)) seleccion.push(p);
+        });
+      }
+
+      seleccion.slice(0,12).forEach(p=>{
+        if (!p) return;
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <a href="/html/producto.html?id=${encodeURIComponent(p.id)}" style="text-decoration:none;color:inherit;display:block;">
+            <img src="${imgPath(p)}" alt="${p.nombre}">
+            <h3>${p.nombre}</h3>
+          </a>
+        `;
+        target.appendChild(card);
+      });
+
+      // Scroll arrows
+      const scrollVendidos = document.querySelector('.scroll-vendidos');
+      document.querySelector('.arrow.left').onclick = () => {
+        scrollVendidos.scrollBy({ left: -200, behavior: 'smooth' });
+      };
+      document.querySelector('.arrow.right').onclick = () => {
+        scrollVendidos.scrollBy({ left: 200, behavior: 'smooth' });
+      };
+    }
+
+    // ===== Preview Caballeros (8) =====
+    function renderPreviewCaballeros(){
+      const cont = document.getElementById('caballeros-lista');
+      if (!cont) return;
+      cont.innerHTML = '';
+
+      const caballeros = DATA.filter(p => (p.categoria||'').toLowerCase()==='caballeros').slice(0,8);
+
+      caballeros.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <a href="/html/producto.html?id=${encodeURIComponent(p.id)}" style="text-decoration:none;color:inherit;display:block;">
+            <img src="${imgPath(p)}" alt="${p.nombre}">
+            <h3>${p.nombre}</h3>
+          </a>
+        `;
+        cont.appendChild(card);
+      });
+    }
+
+    // ===== Preview Damas (8) =====
+    function renderPreviewDamas(){
+      const cont = document.getElementById('damas-lista');
+      if (!cont) return;
+      cont.innerHTML = '';
+
+      const damas = DATA.filter(p => (p.categoria||'').toLowerCase()==='damas').slice(0,8);
+
+      damas.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <a href="/html/producto.html?id=${encodeURIComponent(p.id)}" style="text-decoration:none;color:inherit;display:block;">
+            <img src="${imgPath(p)}" alt="${p.nombre}">
+            <h3>${p.nombre}</h3>
+          </a>
+        `;
+        cont.appendChild(card);
+      });
+    }
+
+    // ===== Búsqueda global =====
+    function levenshtein(a, b) {
+      const matrix = Array.from({ length: b.length + 1 }, (_, i) =>
+        Array.from({ length: a.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0))
+      );
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          matrix[i][j] = b[i - 1] === a[j - 1]
+            ? matrix[i - 1][j - 1]
+            : Math.min(matrix[i - 1][j] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j - 1] + 1);
+        }
+      }
+      return matrix[b.length][a.length];
+    }
+
+    function coincide(p, q){
+      if (!q) return true;
+      const texto = `${p.marca||''} ${p.nombre||''} ${p.categoria||''}`.toLowerCase();
+      if (texto.includes(q)) return true;
+      return texto.split(/\s+/).some(w => levenshtein(q, w) <= 2);
+    }
+
+    function renderResultados(q){
+      const wrap = document.getElementById('resultados');
+      const grid = document.getElementById('resultados-grid');
+      const vacio = document.getElementById('resultados-vacio');
+      grid.innerHTML = '';
+
+      const query = (q||'').trim().toLowerCase();
+      if (!query){
+        wrap.style.display = 'none';
+        vacio.style.display = 'none';
+        return;
+      }
+
+      const matches = DATA.filter(p => coincide(p, query)).slice(0, 60);
+      wrap.style.display = 'block';
+
+      if (!matches.length){
+        vacio.style.display = 'block';
+        return;
+      }
+      vacio.style.display = 'none';
+
+      matches.forEach(p=>{
+        const cat = (p.categoria||'caballeros');
+        const card = document.createElement('div');
+        card.className = 'resultado-card';
+        card.innerHTML = `
+          <a href="/html/producto.html?id=${encodeURIComponent(p.id)}" aria-label="Ver detalle de ${p.nombre}">
+            <span class="tag">${cat.charAt(0).toUpperCase()+cat.slice(1)}</span>
+            <img src="${imgPath(p)}" alt="${p.nombre}">
+            ${p.marca ? `<small class="marca"><strong>${p.marca}</strong></small>` : ''}
+            <h3>${p.nombre}</h3>
+            <p class="precio">${money(p.precio)}</p>
+          </a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setupSearch(){
+      const input = document.getElementById('searchIndex');
+      const btn = document.getElementById('btnSearchGlobal');
+
+      const go = ()=> renderResultados(input.value);
+      btn.addEventListener('click', go);
+      input.addEventListener('keydown', (e)=>{
+        if(e.key==='Enter') go();
+      });
+
+      // Si llega con ?q= del detalle, úsalo
+      const params = new URLSearchParams(location.search);
+      const q = params.get('q');
+      if (q){
+        input.value = q;
+        renderResultados(q);
+      }
+    }
+
+    (async function init(){
+      await cargarData();
+      renderMasVendidos();
+      renderPreviewCaballeros();
+      renderPreviewDamas();
+      setupSearch();
+    })();
   </script>
 
   <!-- JS global (buscador Levenshtein reutilizable + back inteligente) -->

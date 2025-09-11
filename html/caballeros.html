@@ -27,8 +27,7 @@
       <a href="damas.html">Damas</a>
       <a href="arabes.html">Perfumes Árabes</a>
       <a href="nicho.html">Perfumería Nicho</a>
-      <a href="decants.html">Decants y Sets</a>
-      <a href="mayoreo.html">Mayoreo</a>
+      <a href="decants.html">Sets</a>
     </div>
   </nav>
 
@@ -37,6 +36,8 @@
 
   <!-- Script: render desde productos.json + búsqueda -->
   <script>
+  /* archivo: html/caballeros.html */
+
   // --- Deducción ligera de marca (sin tocar tu JSON) ---
   function guessBrand(nombre = "") {
     const n = nombre.toLowerCase();
@@ -67,7 +68,7 @@
     if (starts("valentino")) return "Valentino";
     if (starts("azzaro")) return "Azzaro";
     if (starts("moschino")) return "Moschino";
-    return ""; // vacío si no se puede deducir
+    return "";
   }
 
   // Carga y render de productos desde JSON
@@ -81,8 +82,8 @@
       // Filtrar categoría caballeros
       const items = data.filter(p => (p.categoria || "").toLowerCase() === "caballeros");
 
-      // Crear cards SIN el botón azul de agregar
-      items.forEach(p => {
+      // Crear cards SIN el botón azul de agregar, ENLAZADAS al detalle
+      items.forEach((p, idx) => {
         const precio = Number(p.precio) || 0;
         const precioOriginal = Number(p.precioOriginal) || 0;
         const tieneDescuento = precioOriginal > 0 && precio > 0 && precio < precioOriginal;
@@ -91,19 +92,26 @@
           : 0;
 
         const brand = p.marca || guessBrand(p.nombre);
+        const idSeguro = (typeof p.id !== "undefined") ? p.id : idx; // fallback por si faltara
 
         const card = document.createElement("div");
         card.className = "producto";
+
+        // Envolvemos TODO el contenido en un enlace al detalle
         card.innerHTML = `
-          <span class="tag">Caballeros</span>
-          <img src="../img/caballero/${p.img}" alt="${p.nombre}">
-          ${brand ? `<span class="marca"><b>${brand}</b></span>` : `<span class="marca">&nbsp;</span>`}
-          <h3 class="nombre" title="${p.nombre}">${p.nombre}</h3>
-          <p class="precio">
-            $${precio.toLocaleString('es-MX')}
-            ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
-          </p>
-          ${precioOriginal > 0 ? `<p class="precio-original">$${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+          <a href="/html/producto.html?id=${encodeURIComponent(idSeguro)}"
+             aria-label="Ver detalle de ${p.nombre || 'producto'}"
+             style="text-decoration:none;color:inherit;display:block;">
+            <span class="tag">Caballeros</span>
+            <img src="../img/caballero/${p.img}" alt="${p.nombre}">
+            ${brand ? `<span class="marca"><b>${brand}</b></span>` : `<span class="marca">&nbsp;</span>`}
+            <h3 class="nombre" title="${p.nombre}">${p.nombre}</h3>
+            <p class="precio">
+              $${precio.toLocaleString('es-MX')}
+              ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
+            </p>
+            ${precioOriginal > 0 ? `<p class="precio-original">$${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+          </a>
         `;
         contenedor.appendChild(card);
       });
@@ -112,7 +120,7 @@
     }
   }
 
-  // Búsqueda (se mantiene tu lógica)
+  // Búsqueda (se mantiene tu lógica con Levenshtein)
   function buscarCaballeros() {
     let input = document.getElementById("searchCaballeros").value.toLowerCase();
     let productos = document.querySelectorAll("#lista-caballeros .producto");

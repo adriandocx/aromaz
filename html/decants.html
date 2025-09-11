@@ -1,3 +1,4 @@
+<!-- archivo: html/decants.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,51 +9,106 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
+  <!-- Encabezado con flecha regreso -->
   <header class="header">
-<a href="../index.html" onclick="event.preventDefault(); if(document.referrer){window.history.back();} else {window.location.href='../index.html';}">
-  <img src="../img/logo.png" alt="Aromaz" class="logo">
-</a>
+    <a href="../index.html" class="back-icon">
+      <i class="fas fa-arrow-left"></i>
+    </a>
     <div class="search-box">
-      <input type="text" id="searchDecants" placeholder="Buscar producto">
-      <button onclick="buscarDecants()"><i class="fas fa-search"></i></button>
+      <input type="text" id="searchCaballeros" placeholder="Buscar producto">
+      <button onclick="buscarCaballeros()"><i class="fas fa-search"></i></button>
     </div>
   </header>
 
+  <!-- Filtros con scroll horizontal -->
   <nav class="filtros">
-    <a href="caballeros.html">Caballeros</a> | 
-    <a href="damas.html">Damas</a> | 
-    <a href="arabes.html">Perfumes Árabes</a> | 
-    <a href="nicho.html">Perfumería Nicho</a> | 
-    <span>Decants y Sets</span> | 
-    <a href="mayoreo.html">Mayoreo</a>
+    <div class="filtros-scroll">
+      <span>Caballeros</span>
+      <a href="damas.html">Damas</a>
+      <a href="arabes.html">Perfumes Árabes</a>
+      <a href="nicho.html">Perfumería Nicho</a>
+      <a href="decants.html">Sets</a>
+    </div>
   </nav>
 
-  <section class="productos" id="lista-decants">
-    <div class="producto">
-      <span class="tag">Decants</span>
-      <img src="../img/dec1.jpg" alt="Set Miniaturas Dior">
-      <h3>Set Miniaturas Dior (5x10ml)</h3>
-      <p class="precio">MXN $2,100</p>
-      <button class="add"><i class="fas fa-plus"></i></button>
-    </div>
-    <div class="producto">
-      <span class="tag">Decants</span>
-      <img src="../img/dec2.jpg" alt="Decant Aventus">
-      <h3>Aventus Creed – Decant 10ml</h3>
-      <p class="precio">MXN $590</p>
-      <button class="add"><i class="fas fa-plus"></i></button>
-    </div>
-  </section>
+  <section class="productos" id="lista-decants"></section>
 
   <script>
+  /* archivo: html/decants.html */
+
+  function imgPathDecant(p){
+    if (p.img && p.img.includes('/')) return '/img/' + p.img.replace(/^\/+/,'');
+    const cat = (p.categoria||'').toLowerCase();
+    if (cat === 'damas') return '/img/dama/' + p.img;
+    if (cat === 'caballeros') return '/img/caballero/' + p.img;
+    if (cat === 'decants' || cat === 'decant') return '/img/decants/' + p.img;
+    // Fallback: decants
+    return '/img/decants/' + p.img;
+  }
+
+  async function cargarDecants(){
+    try{
+      const res = await fetch("../js/productos.json", { cache: "no-store" });
+      const data = await res.json();
+      const cont = document.getElementById("lista-decants");
+      cont.innerHTML = "";
+
+      const items = data.filter(p=>{
+        const cat = (p.categoria||"").toLowerCase();
+        const tagDec = Array.isArray(p.tags) && p.tags.some(t => String(t).toLowerCase().includes("decant") || String(t).toLowerCase().includes("set"));
+        const nameHit = String(p.nombre||"").toLowerCase().includes("decant") || String(p.nombre||"").toLowerCase().includes("set");
+        return cat === "decants" || cat === "decant" || tagDec || nameHit;
+      });
+
+      if (!items.length){
+        cont.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; color:#555; padding:20px;">
+            Aún no hay decants o sets en el catálogo. Agrega algunos a <code>js/productos.json</code>
+            con <b>"categoria": "decants"</b> o nombre/tag relacionado, y se mostrarán aquí.
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach((p, idx)=>{
+        const precio = Number(p.precio)||0;
+        const precioOriginal = Number(p.precioOriginal)||0;
+        const tieneDescuento = precioOriginal>0 && precio>0 && precio<precioOriginal;
+        const porcentaje = tieneDescuento ? Math.round((1 - (precio/precioOriginal))*100) : 0;
+        const idSeguro = (typeof p.id !== "undefined") ? p.id : idx;
+
+        const card = document.createElement("div");
+        card.className = "producto";
+        card.innerHTML = `
+          <a href="/html/producto.html?id=${encodeURIComponent(idSeguro)}"
+             aria-label="Ver detalle de ${p.nombre || 'producto'}"
+             style="text-decoration:none;color:inherit;display:block;">
+            <span class="tag">Decants</span>
+            <img src="${imgPathDecant(p)}" alt="${p.nombre}">
+            ${p.marca ? `<span class="marca"><b>${p.marca}</b></span>` : `<span class="marca">&nbsp;</span>`}
+            <h3 class="nombre" title="${p.nombre}">${p.nombre}</h3>
+            <p class="precio">
+              ${precio>0 ? `MXN $${precio.toLocaleString('es-MX')}` : "Consultar"}
+              ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
+            </p>
+            ${precioOriginal>0 ? `<p class="precio-original">MXN $${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+          </a>
+        `;
+        cont.appendChild(card);
+      });
+    }catch(e){
+      console.error("Error cargando decants:", e);
+    }
+  }
+
   function buscarDecants() {
-    let input = document.getElementById("searchDecants").value.toLowerCase();
-    let productos = document.querySelectorAll("#lista-decants .producto");
-    productos.forEach(prod => {
-      let texto = prod.innerText.toLowerCase();
-      prod.style.display = texto.includes(input) ? "block" : "none";
+    const q = document.getElementById("searchDecants").value.toLowerCase();
+    document.querySelectorAll("#lista-decants .producto").forEach(el=>{
+      el.style.display = el.innerText.toLowerCase().includes(q) ? "block" : "none";
     });
   }
+
+  cargarDecants();
   </script>
 </body>
 </html>

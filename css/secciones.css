@@ -1,3 +1,4 @@
+/* archivo: css/secciones.css */
 /* ================== secciones.css ================== */
 /* Reset básico */
 * {
@@ -46,6 +47,16 @@
   cursor: pointer;
 }
 
+/* Accesibilidad de foco (teclado) */
+.back-icon:focus-visible,
+.search-box button:focus-visible,
+.filtros a:focus-visible,
+.producto a:focus-visible {
+  outline: 2px solid #0077cc;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 /* Barra de navegación con scroll */
 .filtros {
   background: #fafafa;
@@ -75,7 +86,7 @@
 /* Sección productos */
 .productos {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+  grid-template-columns: repeat(2, 1fr); /* móvil: 2 columnas */
   gap: 15px;
   padding: 15px;
 }
@@ -90,17 +101,26 @@
   box-shadow: 0 3px 6px rgba(0,0,0,0.05);
   transition: transform 0.2s;
   font-size: 14px; /* Letra más pequeña */
+  display: flex;            /* para alinear precio al fondo */
+  flex-direction: column;
 }
 
-.producto:hover {
-  transform: translateY(-5px);
+/* Hover solo en dispositivos con puntero */
+@media (hover: hover) {
+  .producto:hover { transform: translateY(-5px); }
 }
+/* Equivalente para teclado */
+.producto:focus-within { transform: translateY(-3px); }
 
 .producto img {
   width: 100%;
   max-width: 160px;
   border-radius: 8px;
   object-fit: contain;
+  /* Estabilidad visual: reservar espacio mientras carga */
+  aspect-ratio: 3 / 4;
+  height: auto;
+  background: #f6f6f6; /* fallback para que no “salte” */
 }
 
 /* Etiqueta superior */
@@ -145,7 +165,7 @@ h3.nombre {
   font-size: 16px;
   font-weight: bold;
   color: #222;
-  margin-top: 4px;
+  margin-top: auto;  /* empuja el precio hacia abajo */
 }
 
 .descuento {
@@ -175,7 +195,56 @@ h3.nombre {
   cursor: pointer;
   transition: background 0.2s;
 }
+.add:hover { background: #005fa3; }
 
-.add:hover {
-  background: #005fa3;
+/* ====== Desktop/tablet/laptop: 4 columnas siempre ====== */
+@media (min-width: 768px){
+  .productos{
+    grid-template-columns: repeat(4, 1fr); /* tablet/desktop/laptop: 4 columnas */
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .producto{
+    padding: 12px;
+    min-height: 320px;   /* uniformidad de tarjetas */
+  }
+  .producto img{
+    max-width: 150px;
+    height: auto; /* mantenemos aspect-ratio */
+    margin: 8px auto 6px;
+  }
+}
+
+/* (Eliminamos reglas previas de 3 y 5 columnas para cumplir 2 → 4 fijo) */
+
+/* Preferencias de movimiento reducidas */
+@media (prefers-reduced-motion: reduce) {
+  .producto,
+  .add {
+    transition: none !important;
+  }
+}
+/* archivo: /css/secciones.css */
+/* Inserta al final del archivo o junto a tus reglas de .header/.tag */
+
+/* Evitar que el tag toque la flecha en vistas de detalle (refuerza posiciones) */
+.detalle .galeria { position: relative; }
+.galeria .tags-overlay { position:absolute; left:10px; bottom:10px; display:flex; gap:6px; flex-wrap:wrap; }
+
+/* Mostrar el estado en la esquina superior derecha de la imagen */
+.galeria .availability {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+}
+
+/* (ya lo tienes) etiquetas del borde inferior de la imagen */
+.galeria .tags-overlay{
+  position:absolute; 
+  left:10px; 
+  bottom:10px; 
+  display:flex; 
+  gap:8px; 
+  flex-wrap:nowrap;
 }

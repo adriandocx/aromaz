@@ -1,0 +1,97 @@
+<!-- archivo: html/fiesta.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfumes para Fiesta - Aromaz</title>
+  <link rel="stylesheet" href="/css/secciones.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .producto{ display:flex; flex-direction:column; }
+    .precio{ margin-top:auto; }
+    h3.nombre{
+      margin:6px 0 4px; font-size:14px; color:#333;
+      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+      overflow:hidden; line-height:18px; min-height:36px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/index.html" class="back-icon"><i class="fas fa-arrow-left"></i></a>
+    <div class="search-box">
+      <input type="text" id="searchFiesta" placeholder="Buscar perfume de fiesta">
+      <button onclick="buscarFiesta()"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <nav class="filtros">
+    <div class="filtros-scroll">
+      <a href="/html/caballeros.html">Caballeros</a>
+            <a href="decants.html">Sets</a>
+      <a href="/html/damas.html">Damas</a>
+      <span>Fiesta</span>
+      <a href="/html/arabes.html">Árabes</a>
+      <a href="/html/nicho.html">Nicho</a>
+    </div>
+  </nav>
+
+  <section class="productos" id="lista-fiestas"></section>
+
+  <script>
+    /* archivo: html/fiesta.html */
+
+    async function cargarPerfumesFiesta(){
+      try{
+        const res = await fetch("/js/productos.json");
+        const data = await res.json();
+        const cont = document.getElementById("lista-fiestas");
+        cont.innerHTML = "";
+
+        const items = data.filter(p => Array.isArray(p.tags) && p.tags.includes("fiesta"));
+
+        items.forEach((p, idx)=>{
+          const precio = Number(p.precio) || 0;
+          const precioOriginal = Number(p.precioOriginal) || 0;
+          const tieneDescuento = precioOriginal > 0 && precio > 0 && precio < precioOriginal;
+          const porcentaje = tieneDescuento ? Math.round((1 - (precio / precioOriginal))*100) : 0;
+
+          // Resuelve carpeta de imagen en base a categoría
+          const cat = (p.categoria||'').toLowerCase();
+          const folder = cat === 'damas' ? 'dama' : 'caballero';
+          const idSeguro = (typeof p.id !== "undefined") ? p.id : idx; // fallback si faltara id
+
+          const card = document.createElement("div");
+          card.className = "producto";
+          card.innerHTML = `
+            <a href="/html/producto.html?id=${encodeURIComponent(idSeguro)}"
+               aria-label="Ver detalle de ${p.nombre || 'producto'}"
+               style="text-decoration:none;color:inherit;display:block;">
+              <span class="tag">${cat==='damas' ? 'Mujer' : 'Caballeros'}</span>
+              <img src="/img/${folder}/${p.img}" alt="${p.nombre}">
+              ${p.marca ? `<small class="marca"><strong>${p.marca}</strong></small>` : ""}
+              <h3 class="nombre">${p.nombre}</h3>
+              <p class="precio">
+                $${precio.toLocaleString('es-MX')}
+                ${tieneDescuento ? `<span class="descuento">-${porcentaje}%</span>` : ""}
+              </p>
+              ${precioOriginal>0 ? `<p class="precio-original">$${precioOriginal.toLocaleString('es-MX')}</p>` : ""}
+            </a>
+          `;
+          cont.appendChild(card);
+        });
+      }catch(e){ console.error("Error cargando perfumes de fiesta:", e); }
+    }
+
+    function buscarFiesta(){
+      const q = document.getElementById("searchFiesta").value.toLowerCase();
+      document.querySelectorAll("#lista-fiestas .producto").forEach(el=>{
+        el.style.display = el.innerText.toLowerCase().includes(q) ? "block" : "none";
+      });
+    }
+
+    cargarPerfumesFiesta();
+  </script>
+</body>
+</html>
